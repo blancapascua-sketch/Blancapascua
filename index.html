@@ -11,8 +11,15 @@ html,body{margin:0;min-height:100%;background:#fff}
 body{font-family:Georgia,"Times New Roman",serif}
 button{font:inherit;cursor:pointer}
 
-#portada{display:grid;place-items:center;width:100%;height:100svh;min-height:100svh;background:#fff;border:0;padding:0;overflow:hidden}
-#portada img{display:block;width:100%;height:100svh;object-fit:contain}
+#portada{position:fixed;inset:0;z-index:100;display:block;width:100vw;height:100vh;height:100svh;min-height:100svh;background:#171717;border:0;padding:0;overflow:hidden}
+#portada .portada-foto{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+#entrar-manifiesto{position:absolute;left:50%;top:70%;display:flex;flex-direction:column;align-items:center;gap:10px;width:min(88vw,920px);padding:10px 12px;transform:translate(-50%,-50%);border:0;background:transparent;color:#fff;opacity:0;animation:mostrar-logo 1s ease 1.2s forwards,flotar-logo 4.8s ease-in-out 2.2s infinite}
+#entrar-manifiesto img{display:block;width:100%;height:auto;object-fit:contain}
+#entrar-manifiesto span{font:12px/1.4 "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.85)}
+#entrar-manifiesto:focus-visible{outline:2px solid #fff;outline-offset:5px}
+@keyframes mostrar-logo{to{opacity:1}}
+@keyframes flotar-logo{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,calc(-50% - 10px))}}
+@media(prefers-reduced-motion:reduce){#entrar-manifiesto{animation:none;opacity:1}}
 
 #cine{display:none;position:fixed;inset:0;background:#080808;color:#f2eee4;align-items:center;justify-content:center;overflow:hidden}
 body.iniciado #portada,body.abierto #portada{display:none}
@@ -127,9 +134,13 @@ body.abierto #secciones{display:block}
 </head>
 <body>
 
-<button id="portada" aria-label="Entrar en Visto de Revista">
-<img src="Identidad%20visual/Visto%20de%20Revista/Visto.png" alt="Collage editorial original de Visto de Revista">
+<section id="portada" aria-label="Portada de Visto de Revista">
+<img class="portada-foto" src="portada-teddy-grrrls.webp" alt="Portada editorial Teddy Grrrls con dos modelos y prendas customizadas">
+<button id="entrar-manifiesto" type="button" aria-label="Entrar al manifiesto editorial">
+<img src="visto-de-revista-wordmark.png" alt="">
+<span>Entrar al manifiesto</span>
 </button>
+</section>
 
 <div id="cine" aria-label="Presentación de Blanca Pascua">
 <div class="palabra">BLANCA PASCUA</div>
@@ -312,7 +323,7 @@ document.getElementById('portfolio-lightbox-close').addEventListener('click',cer
 portfolioLightbox.addEventListener('click',e=>{if(e.target===portfolioLightbox)cerrarPortfolioLightbox()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrarPortfolioLightbox()});
 
-const portada=document.getElementById('portada');
+const portada=document.getElementById('entrar-manifiesto');
 portada.addEventListener('click',()=>{document.body.classList.remove('iniciado');document.body.classList.add('abierto');history.replaceState(null,'','#visto-de-revista');requestAnimationFrame(()=>requestAnimationFrame(()=>irAPaginaRevista(document.getElementById('visto-de-revista'))))});document.querySelectorAll('#cine .palabra[href]').forEach(link=>{link.style.pointerEvents='none';link.addEventListener('animationstart',()=>{link.style.pointerEvents='auto'});link.addEventListener('animationend',()=>{link.style.pointerEvents='none'})});
 
 const paginasRevista=()=>Array.from(document.querySelectorAll('#portfolio-sections>.portfolio-section, #secciones>section'));const paginaRevistaActual=()=>{const paginas=paginasRevista();let elegido=0,distancia=Infinity;paginas.forEach((p,i)=>{const d=Math.abs(p.getBoundingClientRect().left);if(d<distancia){distancia=d;elegido=i}});return elegido};const irAPaginaRevista=pagina=>{const paginas=paginasRevista();const target=typeof pagina==='number'?paginas[pagina]:pagina;const indice=paginas.indexOf(target);if(!target||indice<0)return;const contenedor=document.getElementById('secciones');const izquierda=target.getBoundingClientRect().left+contenedor.scrollLeft-contenedor.getBoundingClientRect().left;contenedor.scrollTo({left:izquierda,behavior:'smooth'});requestAnimationFrame(actualizarNumeroPagina)};const actualizarNumeroPagina=()=>{const paginas=paginasRevista();document.getElementById('revista-pagina').textContent=String(paginaRevistaActual()+1).padStart(2,'0')+' / '+String(paginas.length).padStart(2,'0')};document.querySelectorAll('#menu a, .portfolio-links a, .palabra[href]').forEach(a=>a.addEventListener('click',e=>{const destino=document.getElementById(a.getAttribute('href').slice(1));if(!destino)return;e.preventDefault();document.body.classList.add('abierto');history.replaceState(null,'',a.getAttribute('href'));requestAnimationFrame(()=>requestAnimationFrame(()=>irAPaginaRevista(destino)))}));document.getElementById('revista-anterior').addEventListener('click',()=>irAPaginaRevista(Math.max(0,paginaRevistaActual()-1)));document.getElementById('revista-siguiente').addEventListener('click',()=>irAPaginaRevista(Math.min(paginasRevista().length-1,paginaRevistaActual()+1)));document.getElementById('secciones').addEventListener('scroll',actualizarNumeroPagina,{passive:true});document.addEventListener('keydown',e=>{if(!document.body.classList.contains('abierto')||portfolioLightbox.classList.contains('open'))return;if(e.key==='ArrowRight')irAPaginaRevista(Math.min(paginasRevista().length-1,paginaRevistaActual()+1));if(e.key==='ArrowLeft')irAPaginaRevista(Math.max(0,paginaRevistaActual()-1))});
