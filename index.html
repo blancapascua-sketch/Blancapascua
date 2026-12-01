@@ -145,9 +145,18 @@ body.abierto #secciones{display:block}
 #portfolio-sections .galeria-marco .foto-proyecto img{max-width:100vw!important;max-height:100svh!important;object-fit:contain!important}
 #portfolio-sections .galeria-marco>.imagen-anterior,#portfolio-sections .galeria-marco>.imagen-siguiente{background:transparent!important;border:0!important;box-shadow:none!important;color:#171717!important}
 @media(max-width:700px){#portfolio-sections .proyecto h3{top:clamp(48px,7vh,68px)!important;left:18px!important;right:18px!important;max-width:calc(100% - 36px)!important;font-size:10px!important}#portfolio-sections .proyecto-controles{left:18px!important;right:18px!important;bottom:20px!important}}
+
+#aviso-mantenimiento{display:none;position:fixed;inset:0;z-index:10000;align-items:center;justify-content:center;padding:28px;background:#171717;color:#f5f3ef;text-align:center}
+body.web-en-construccion>:not(#aviso-mantenimiento){display:none!important}
+body.web-en-construccion #aviso-mantenimiento{display:flex}
+#aviso-mantenimiento .aviso-interior{max-width:760px}
+#aviso-mantenimiento .aviso-marca{font:12px/1.5 "Courier New",monospace;letter-spacing:.18em;text-transform:uppercase;margin:0 0 42px}
+#aviso-mantenimiento h1{font:400 clamp(38px,8vw,82px)/.98 Georgia,"Times New Roman",serif;letter-spacing:-.05em;margin:0 0 22px}
+#aviso-mantenimiento p:last-child{font:14px/1.7 "Courier New",monospace;letter-spacing:.04em;margin:0;color:#d0cec5}
 </style>
 </head>
-<body>
+<body class="web-en-construccion">
+<section id="aviso-mantenimiento" role="status" aria-live="polite"><div class="aviso-interior"><p class="aviso-marca">Visto de Revista</p><h1>Web en construcción</h1><p>Disponible a partir del 2 de diciembre de 2026 · 09:00<br>Hora peninsular española</p></div></section>
 
 <section id="portada" aria-label="Portada de Visto de Revista">
 <img class="portada-foto" src="portada-teddy-grrrls.webp" alt="Portada editorial Teddy Grrrls con dos modelos y prendas customizadas">
@@ -416,6 +425,9 @@ cerrarLectura();
 cerrarVdr();
 }
 });
+</script>
+<script>
+(()=>{const disponible=Date.parse("2026-12-02T09:00:00+01:00");const actualizar=()=>{const cerrada=Date.now()<disponible;document.body.classList.toggle("web-en-construccion",cerrada);if(cerrada)setTimeout(actualizar,Math.max(1000,disponible-Date.now()))};actualizar();document.addEventListener("visibilitychange",actualizar)})();
 </script>
 </body>
 </html>
