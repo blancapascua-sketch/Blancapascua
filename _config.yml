@@ -1,0 +1,8 @@
+# Durante las obras, el dominio solo publica el aviso y su logotipo.
+exclude:
+  - "*"
+include:
+  - CNAME
+  - index.html
+  - 404.html
+  - visto-de-revista-wordmark.png
