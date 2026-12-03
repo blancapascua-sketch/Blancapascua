@@ -114,8 +114,27 @@ html:has(.intro-revista:not([hidden])) {
   height: var(--alto-cabecera); text-decoration: none;
 }
 .firma-edicion img { display: block; width: clamp(8.7rem, 17vw, 14rem); height: clamp(1.7rem, 3.35vw, 2.8rem); object-fit: cover; }
-.firma-edicion span { font: 400 .875rem/1.1 var(--mono); letter-spacing: .04em; white-space: nowrap; }
+.temas-edicion { font: 400 .875rem/1.1 var(--mono); letter-spacing: .04em; text-align: center; white-space: nowrap; }
 .accesos-edicion { display: flex; justify-content: end; gap: 1.5rem; }
+@media (max-width: 52rem) {
+  :root { --alto-cabecera: 4.25rem; }
+  .cabecera-edicion { grid-template-columns: auto 1fr auto; align-content: center; }
+  .firma-edicion {
+    grid-area: 1 / 1 / 2 / -1; justify-self: center;
+    display: grid; grid-template-rows: 2.75rem auto; place-items: center; height: auto;
+  }
+  .abrir-menu, .accesos-edicion { grid-row: 1; align-self: start; z-index: 1; }
+  .abrir-menu { grid-column: 1; }
+  .accesos-edicion { grid-column: 3; }
+}
+@media (max-width: 30rem) {
+  :root { --alto-cabecera: 5.125rem; }
+  .temas-edicion > span { display: block; }
+  .temas-edicion .separador-temas { display: none; }
+}
+@media (max-width: 21rem) {
+  .firma-edicion img { width: 7.7rem; }
+}
 .cabecera-edicion nav a:hover, .abrir-menu:hover, #menu-edicion a:hover, #menu-edicion button:hover { text-decoration: underline; }
 #menu-edicion {
   position: fixed; inset: 0 auto 0 0; margin: 0; padding: 0;
