@@ -1,45 +1,290 @@
 <!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171713">
-  <title>Visto de Revista — Independent Fashion &amp; Visual Culture Fanzine</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #171713;
-      color: #f6f5f1;
-      font-family: "Courier New", monospace;
-    }
-    main {
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: grid;
-      place-items: center;
-      padding: 28px;
-      text-align: center;
-    }
-    .maintenance-inner { max-width: 760px; }
-    .maintenance-brand {
-      width: min(72vw, 420px);
-      height: auto;
-      margin: 0 auto 54px;
-    }
-    h1 {
-      margin: 0;
-      font: 400 clamp(38px, 8vw, 82px)/.95 Georgia, "Times New Roman", serif;
-      letter-spacing: -.06em;
-    }
-  </style>
-</head>
-<body>
-  <main aria-label="Aviso de construcción">
-    <div class="maintenance-inner">
-      <img class="maintenance-brand" src="/visto-de-revista-wordmark.png" width="2172" height="724" alt="Visto de Revista">
-      <h1>Web en construcción</h1>
+<html lang="es" class="lectura"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <title>Visto de Revista — Fanzine de moda y cultura visual</title><meta name="description" content="Fanzine independiente de moda y cultura visual. Creamos producciones editoriales, estilismos y proyectos de dirección de imagen.">
+  <link rel="stylesheet" href="revista.css"><link rel="stylesheet" href="edicion.css"><script defer src="lectura.js"></script>
+</head><body>
+  <div id="sitio"><a class="salto" href="#contenido">Saltar al contenido</a>
+<div class="intro-revista" id="intro-revista" aria-hidden="true" hidden>
+  <div class="marca-intro">
+    <img src="/visto-de-revista-wordmark.png" width="2172" height="724" alt="" fetchpriority="high" decoding="sync">
+  </div>
+</div>
+<script src="intro.js"></script>
+<header class="cabecera-edicion">
+  <button type="button" class="abrir-menu" aria-haspopup="dialog" aria-controls="menu-edicion" aria-expanded="false"><span aria-hidden="true"></span>Menú</button>
+  <a class="firma-edicion" href="#portada"><img src="/visto-de-revista-wordmark.png" width="2172" height="724" alt="Visto de Revista"><span>Fanzine de moda</span></a>
+  <nav class="accesos-edicion" aria-label="Accesos rápidos"><a href="#sumario">Sumario</a><a href="#visto-metaverso">Metaverso</a></nav>
+</header>
+<dialog id="menu-edicion" aria-labelledby="nombre-menu">
+  <div class="interior-menu">
+    <div class="titulo-menu"><h2 id="nombre-menu">Menú</h2><form method="dialog"><button autofocus>Cerrar</button></form></div>
+    <nav class="grupos-menu" aria-label="Navegación principal">
+      <div><h3>Editoriales</h3><a href="#sumario">Ver el sumario</a><a href="#teddy-girls">Teddy Girls</a>
+<a href="#secret-society">The Secret Society of Badass</a>
+<a href="#upcycling">Upcycling</a>
+<a href="#rockabilly-way">The Rockabilly Way</a>
+<a href="#no-rain-no-flowers">No Rain No Flowers</a>
+<a href="#life-is-tricky">Life is tricky (Stay in your magic)</a>
+<a href="#david-bowie">David Bowie and the Owl Eye · Pretty in Punk</a>
+<a href="#gianni-vibez">Gianni Vibez</a>
+<a href="#the-sartorialist">The Sartorialist</a></div>
+      <div><h3>La revista</h3><a href="#portada">Portada</a><a href="#visto-metaverso">Visto Metaverso</a><a href="#manifiesto">Manifiesto</a><a href="#marcas">Colaboraciones con marcas</a><a href="#colabora">Equipo creativo</a><a href="#sobre-visto">Sobre Visto de Revista</a><a href="portfolio.html">Portfolio de Blanca Pascua</a><a href="#contacto">Contacto</a></div>
+    </nav>
+    <p class="firma-menu" lang="en">Visto de Revista · Independent Fashion &amp; Visual Culture Fanzine</p>
+  </div>
+</dialog>
+<main id="contenido">
+  <h1 class="solo-lectores">Visto de Revista, fanzine de moda</h1>
+  <section id="inicio" class="apertura" data-lector data-edicion aria-label="Portada de Visto de Revista" aria-roledescription="carrusel">
+    <div id="fotos-portada" class="pista cover" role="region" tabindex="0" aria-label="Fotografías de portada"><figure class="pagina" id="portada" data-titulo="Ver sumario" data-destino="#sumario"><img src="/portada-teddy-grrrls.webp" alt="Portada Teddy Grrrls con dos figuras en blanco y negro y una selección de chaquetas intervenidas." loading="eager" decoding="async"></figure>
+<figure class="pagina" data-titulo="Teddy Girls" data-destino="#teddy-girls" id="teddy-girls"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/teddy-girls-last-of-teddy-girls.webp" alt="Página Teddy Grrrls con chaquetas vaqueras, cuadros rojos y estrellas bordadas." loading="eager" decoding="async"></figure>
+<figure class="pagina" data-titulo="Teddy Girls" data-destino="#teddy-girls"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/teddy-grrrls-editorial.webp" alt="The Last of the Teddy Girls, página de referencias con las fotografías en blanco y negro de Ken Russell." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Secret Society of Badass" data-destino="#secret-society"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/society-16.webp" alt="Collage violeta de The Secret Society of Badass con la cazadora vaquera de espaldas en primer plano." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Secret Society of Badass" data-destino="#secret-society"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/secret-society-of-badass.png" alt="Camiseta azul y blanca de Visto de Revista con estampación tie-dye." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Secret Society of Badass" data-destino="#secret-society"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/secret-society-editorial.jpg" alt="Tie Dye and the Secret Society of Badass, estilismos de la colección y retrato junto a un mural." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Secret Society of Badass" data-destino="#secret-society"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/doors-of-perception.jpg" alt="Ilustración de una puerta verde y un ojo para The Doors of Perception." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Secret Society of Badass" data-destino="#secret-society"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/secret-society-collage.jpg" alt="Composición de The Secret Society of Badass con prendas gráficas en verde, azul y lila." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Secret Society of Badass" data-destino="#secret-society"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/society-01.webp" alt="Motivos gráficos de ojos, manos y cerebros para la colección." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Secret Society of Badass" data-destino="#secret-society"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/society-02.webp" alt="Ilustración de una mano verde con un ojo en la palma." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Secret Society of Badass" data-destino="#secret-society"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/society-03.webp" alt="Dos camisetas estampadas fotografiadas juntas." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Secret Society of Badass" data-destino="#secret-society"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/society-04.webp" alt="Camiseta blanca de estampación gráfica, fotografiada en el exterior." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Secret Society of Badass" data-destino="#secret-society"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/society-05.webp" alt="Camiseta negra con el nombre de la colección en la espalda." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Secret Society of Badass" data-destino="#secret-society"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/society-06.webp" alt="Camisetas tie-dye y chaquetas intervenidas junto a la diseñadora." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Secret Society of Badass" data-destino="#secret-society"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/society-07.webp" alt="Camiseta tie-dye verde y negra entre las ramas." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Secret Society of Badass" data-destino="#secret-society"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/society-08.webp" alt="Look en negro con parches de color en el pantalón." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Secret Society of Badass" data-destino="#secret-society"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/society-13.webp" alt="Camiseta blanca estampada junto a un monopatín amarillo." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Secret Society of Badass" data-destino="#secret-society"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/society-14.webp" alt="Dos sudaderas grises con los motivos gráficos de The Secret Society of Badass." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="Upcycling" data-destino="#upcycling"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/1000145439.webp" alt="Reduce, Re-use, Re-cycle, Rewear, Repeat sobre rayas rojas y azules." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="Upcycling" data-destino="#upcycling"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/jackets-denim-checkerboard.jpg" alt="Chaqueta vaquera con cuello y canesú de cuadros blancos y negros." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="Upcycling" data-destino="#upcycling"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/jackets-through-the-fire.webp" alt="Detalle de una chaqueta customizada con parche Misfits y letras pintadas." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="Upcycling" data-destino="#upcycling"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/jackets-red-plaid-stars.webp" alt="Espalda de chaqueta vaquera con cuadros rojos y estrellas doradas." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="Upcycling" data-destino="#upcycling"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/upcycling-03.webp" alt="Espalda de una chaqueta rosa con un ojo bordado." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="Upcycling" data-destino="#upcycling"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/upcycling-04.webp" alt="Detalle de bordado en la solapa de una chaqueta rosa." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="Upcycling" data-destino="#upcycling"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/upcycling-05.webp" alt="Chaqueta vaquera con panel floral multicolor en la espalda." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="Upcycling" data-destino="#upcycling"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/upcycling-07.webp" alt="Detalle de la espalda de una chaqueta con cadenas y aplicaciones doradas." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="Upcycling" data-destino="#upcycling"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/upcycling-09.webp" alt="Espalda de una chaqueta con un panel tejido de colores." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="Upcycling" data-destino="#upcycling"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/upcycling-11.webp" alt="Dos camisetas intervenidas colgadas en un perchero." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="Upcycling" data-destino="#upcycling"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/upcycling-12.webp" alt="Chaqueta rosa con un bordado en el pecho." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="Upcycling" data-destino="#upcycling"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/upcycling-13.webp" alt="Chaqueta verde y blanca de Visto de Revista." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="Upcycling" data-destino="#upcycling"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/upcycling/cazadora-vaquera-bolsillo-fucsia.webp" alt="Cazadora vaquera clara sobre un jersey fucsia, con un parche redondo en el pecho y tela de flores en el cuello y el bolsillo." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="Upcycling" data-destino="#upcycling"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/direccion-creativa-jackets-pretty-in-punk.webp" alt="Espalda de una chaqueta negra con el texto «Pretty in Punk», rayas blancas en diagonal y tachuelas." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="Upcycling" data-destino="#upcycling"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/upcycling-15.webp" alt="No Fast Fashion, página de detalles en denim y cuero." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="Upcycling" data-destino="#upcycling"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/upcycling-16.webp" alt="Primitive, composición punk con una chaqueta negra intervenida." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="Upcycling" data-destino="#upcycling"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/upcycling/cazadora-floral-delantero-original-polaroid.png" alt="Polaroid del delantero de la cazadora vaquera en un campo. Los bolsillos coral llevan tiras de tela floral y un ribete de perlas." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="Upcycling" data-destino="#upcycling"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/upcycling/cazadora-floral-espalda-polaroid.webp" alt="Polaroid de la misma cazadora de espaldas. Un panel de flores en rosa, amarillo y turquesa ocupa la espalda bajo un pequeño parche." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Rockabilly Way" data-destino="#rockabilly-way"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/rockabilly-12.webp" alt="Editorial marinera con sombreros, camisetas de rayas y luz de costa." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Rockabilly Way" data-destino="#rockabilly-way"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/rockabilly-way-scooter.jpg" alt="Motocicleta turquesa y detalle del look de su acompañante." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Rockabilly Way" data-destino="#rockabilly-way"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/rockabilly-way-car-seat.jpg" alt="Retrato de una mujer sentada en la parte trasera de un coche clásico." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Rockabilly Way" data-destino="#rockabilly-way"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/rockabilly-way-cadillac.jpg" alt="Mujer junto a la aleta trasera de un Cadillac." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Rockabilly Way" data-destino="#rockabilly-way"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/rockabilly-way-shoes.png" alt="Zapatos rojos y blancos, calcetines blancos y un peine rojo." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Rockabilly Way" data-destino="#rockabilly-way"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/rockabilly-way-vogue-cover.jpg" alt="Página de inspiración Vogue con camiseta marinera, gorra y falda roja." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Rockabilly Way" data-destino="#rockabilly-way"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/rockabilly-way-anna-drinks.webp" alt="Anna con gafas de sol y camisa de cuadros, sosteniendo un vaso." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Rockabilly Way" data-destino="#rockabilly-way"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/rockabilly-way-anna-cadillac.webp" alt="Anna con un vestido rosa junto a un Cadillac rojo." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Rockabilly Way" data-destino="#rockabilly-way"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/rockabilly-way-flamingo-club.png" alt="The Flamingo Club, composición editorial en tonos pastel." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Rockabilly Way" data-destino="#rockabilly-way"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/rockabilly-way-visto-cover.jpg" alt="Página de Visto de Revista con una modelo sobre un coche clásico." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Rockabilly Way" data-destino="#rockabilly-way"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/rockabilly-01.webp" alt="Vestido rosa entre palmeras bajo un cielo azul." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Rockabilly Way" data-destino="#rockabilly-way"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/rockabilly-09.webp" alt="Retrato de moda en tonos cálidos, con un velo claro." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Rockabilly Way" data-destino="#rockabilly-way"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/rockabilly-way-final-spread.jpg" alt="Página de cierre de The Rockabilly Way con el título integrado en la fotografía." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="Publi 50s" data-destino="#publi-50s"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/identidad-visto-08.webp" alt="Moodboard de publicidad con referencias de moda de los años cincuenta." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="Publi 50s" data-destino="#publi-50s"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/rockabilly-06.webp" alt="Editorial de inspiración publicitaria de los años cincuenta con un conjunto rosa." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="No Rain No Flowers" data-destino="#no-rain-no-flowers"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/no-rain-01.webp" alt="No Rain No Flowers, collage de prendas intervenidas, flores, arcoíris y retratos." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="No Rain No Flowers" data-destino="#no-rain-no-flowers"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/identidad-visto-04.webp" alt="Etiqueta No Rain No Flowers con una margarita." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="Life is tricky (Stay in your magic)" data-destino="#life-is-tricky"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/vida-coleccion.webp" alt="Collage de la colección Life is tricky (Stay in your magic) con camisetas tie-dye y chaquetas con aplicaciones y bordados." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="Life is tricky (Stay in your magic)" data-destino="#life-is-tricky"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/society-09.webp" alt="Modelo con una chaqueta negra de Jimi Hendrix y vaqueros sobre fondo lila." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="David Bowie and the Owl Eye · Pretty in Punk" data-destino="#david-bowie"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/pretty-in-punk/retrato-chaqueta-dorada.webp" alt="Retrato con lazo negro, chaqueta de solapas doradas y camiseta de David Bowie sobre un fondo oscuro difuminado." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="David Bowie and the Owl Eye · Pretty in Punk" data-destino="#david-bowie"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/pretty-in-punk/vestido-metalizado.webp" alt="La modelo posa en un sillón ante una librería con un vestido color bronce con tachuelas." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="David Bowie and the Owl Eye · Pretty in Punk" data-destino="#david-bowie"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/pretty-in-punk/vestido-cadenas.webp" alt="Retrato a contraluz con un vestido claro de encaje y cadenas dispuestas sobre el torso." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="David Bowie and the Owl Eye · Pretty in Punk" data-destino="#david-bowie"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/bowie-02.webp" alt="Retrato en blanco y negro con las manos enmarcando la mirada." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="David Bowie and the Owl Eye · Pretty in Punk" data-destino="#david-bowie"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/pretty-in-punk.webp" alt="Collage «Pretty in Punk» con la cazadora de David Bowie, la publicación de ACOTEX y el rótulo «Estilismo publicado»." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="David Bowie and the Owl Eye · Pretty in Punk" data-destino="#david-bowie"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/bowie-03.webp" alt="Espalda de una cazadora vaquera con una fotografía de David Bowie en el escenario fijada con imperdibles." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="David Bowie and the Owl Eye · Pretty in Punk" data-destino="#david-bowie"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/bowie-01.webp" alt="Lámina de inspiración «David Bowie and the Owl Eye by Mick Rock» con tres imágenes del gesto de enmarcar los ojos con las manos." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="David Bowie and the Owl Eye · Pretty in Punk" data-destino="#david-bowie"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/pretty-in-punk/acotex-portada.webp" alt="Portada de ACOTEX con el retrato en blanco y negro, la cabecera amarilla y el titular «Cool Hunting»." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="David Bowie and the Owl Eye · Pretty in Punk" data-destino="#david-bowie"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/pretty-in-punk/acotex-doble-pagina.webp" alt="Composición con la portada de ACOTEX y la página de editorial y sumario de la revista." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="Gianni Vibez" data-destino="#gianni-vibez"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/upcycling-10.webp" alt="Gianni Vibez, dos vistas de una chaqueta vaquera customizada." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Sartorialist" data-destino="#the-sartorialist"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/sartorialist-02.webp" alt="The Sartorialist, tres retratos de sastrería en azul." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Sartorialist" data-destino="#the-sartorialist"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/sartorialist-01.webp" alt="Fotografía de street style con abrigo marrón y vaqueros." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Sartorialist" data-destino="#the-sartorialist"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/sartorialist-03.webp" alt="Retrato de calle con abrigo en medio del movimiento de los peatones." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Sartorialist" data-destino="#the-sartorialist"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/sartorialist-04.webp" alt="Retrato con traje azul marino y pañuelo blanco en el bolsillo." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Sartorialist" data-destino="#the-sartorialist"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/sartorialist-05.webp" alt="Traje azul marino con corbata roja y pañuelo blanco." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="The Sartorialist" data-destino="#the-sartorialist"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/sartorialist-06.webp" alt="Sastrería azul con chaleco y cuello de contraste." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="Visto Metaverso" data-destino="#metaverse-look-01"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/metaverse-look-01.jpg" alt="Cárdigan gris de cuello negro, vaqueros negros, zapatillas plateadas y bolso naranja y negro." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="Visto Metaverso" data-destino="#metaverse-look-02"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/metaverse-look-02.png" alt="Chaqueta de cuero negra, punto rosa, vaqueros anchos y zapatillas." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="Visto Metaverso" data-destino="#metaverse-look-03"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/metaverse-look-03.jpg" alt="Chaqueta de cuadros amarillos, pantalón beige y zapatillas." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="Visto Metaverso" data-destino="#metaverse-look-04"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/metaverse-look-04.jpg" alt="Abrigo negro con capucha gris, bufanda de cuadros y vaqueros." loading="lazy" decoding="async"></figure>
+<figure class="pagina" data-titulo="Visto Metaverso" data-destino="#metaverse-look-05"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/metaverse-look-05.png" alt="Modelo de frente con camiseta blanca estampada, gafas negras ovaladas, vaqueros gris topo y zapatillas negras de lengüeta blanca sobre un fondo de damero." loading="lazy" decoding="async"></figure></div>
+    <div class="magazine-controls"><a class="titulo-pagina" href="#sumario" data-titulo-actual>Ver sumario</a><div class="controles"><button type="button" data-rotacion aria-controls="fotos-portada" aria-label="Pausar carrusel">Pausar</button><button type="button" data-anterior>Anterior</button><output aria-live="off" aria-atomic="true" data-folio>01 / 76</output><button type="button" data-siguiente>Siguiente</button></div></div>
+  </section>
+  <div class="page">
+    <section class="archive" id="sumario" aria-labelledby="sumario-titulo">
+      <div class="archive-head"><h2 id="sumario-titulo">Sumario</h2><p>Producción editorial<br>Estilismo · Dirección de imagen</p></div>
+      <nav class="indice-fotos" aria-label="Editoriales de Visto de Revista"><a class="ficha-visual" href="#teddy-girls"><img class="foto-indice" src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/teddy-girls-last-of-teddy-girls.webp" alt="" loading="lazy" decoding="async"><span class="nombre-ficha">Teddy Girls</span></a>
+<a class="ficha-visual" href="#secret-society"><img class="foto-indice" src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/society-16.webp" alt="" loading="lazy" decoding="async"><span class="nombre-ficha">The Secret Society of Badass</span></a>
+<a class="ficha-visual" href="#upcycling"><img class="foto-indice" src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/1000145439.webp" alt="" loading="lazy" decoding="async"><span class="nombre-ficha">Upcycling</span></a>
+<a class="ficha-visual" href="#rockabilly-way"><img class="foto-indice" src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/rockabilly-12.webp" alt="" loading="lazy" decoding="async"><span class="nombre-ficha">The Rockabilly Way</span></a>
+<a class="ficha-visual" href="#no-rain-no-flowers"><img class="foto-indice" src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/no-rain-01.webp" alt="" loading="lazy" decoding="async"><span class="nombre-ficha">No Rain No Flowers</span></a>
+<a class="ficha-visual" href="#life-is-tricky"><img class="foto-indice" src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/vida-coleccion.webp" alt="" loading="lazy" decoding="async"><span class="nombre-ficha">Life is tricky (Stay in your magic)</span></a>
+<a class="ficha-visual" href="#david-bowie"><img class="foto-indice" src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/pretty-in-punk/retrato-chaqueta-dorada.webp" alt="" loading="lazy" decoding="async"><span class="nombre-ficha">David Bowie and the Owl Eye · Pretty in Punk</span></a>
+<a class="ficha-visual" href="#gianni-vibez"><img class="foto-indice" src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/upcycling-10.webp" alt="" loading="lazy" decoding="async"><span class="nombre-ficha">Gianni Vibez</span></a>
+<a class="ficha-visual" href="#the-sartorialist"><img class="foto-indice" src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/sartorialist-02.webp" alt="" loading="lazy" decoding="async"><span class="nombre-ficha">The Sartorialist</span></a></nav>
+    </section>
+    <section class="manifesto" id="manifiesto" aria-labelledby="manifiesto-titulo">
+      <div class="manifesto-inner" id="la-revista"><div><p class="section-kicker">Manifiesto editorial</p><h2 id="manifiesto-titulo">No esperamos a que nos den un espacio. Creamos el nuestro.</h2></div><div class="manifesto-copy"><p>Visto de Revista cruza moda, fotografía, música, arte y contracultura. Busca historias en las prendas, en los materiales y en las referencias que permanecen. Cada estilismo parte de una identidad; cada detalle construye una imagen con carácter y referencia a sus propios códigos.</p>
+<p>Cada idea convoca a profesionales y talentos que reconocen su lenguaje. El equipo aporta su oficio y su mirada; creamos editoriales independientes y las publicamos bajo una dirección artística común.</p>
+<p>Aquí conviven lo nuevo y lo que ya tiene historia. Nos interesa transformar, combinar y dar otra lectura a lo que existe. Elegimos cada imagen, cada proyecto y cada colaboración con criterio: las páginas de Visto de Revista construyen un lenguaje reconocible en cada edición.</p>
+<p>Queremos que la revista sea buscada por quienes comparten esa sensibilidad y que las marcas encuentren aquí un lugar con significado. Su presencia forma parte del relato y del mundo que estamos creando.</p>
+<p>Visto de Revista: una comunidad de culto en torno a lo artístico.</p></div></div>
+    </section>
+    <section class="editorials" id="secret-society" data-lector data-edicion aria-labelledby="secret-society-titulo">
+      <div class="section-head"><div><p class="section-kicker">Customización · Estilismo</p><h2 id="secret-society-titulo">The Secret Society of Badass</h2></div></div>
+      <div class="magazine-deck"><div class="pista pista-capitulo" role="region" tabindex="0" aria-label="Páginas de The Secret Society of Badass"><figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/society-16.webp" alt="Collage violeta de The Secret Society of Badass con la cazadora vaquera de espaldas en primer plano." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/secret-society-of-badass.png" alt="Camiseta azul y blanca de Visto de Revista con estampación tie-dye." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/secret-society-editorial.jpg" alt="Tie Dye and the Secret Society of Badass, estilismos de la colección y retrato junto a un mural." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/doors-of-perception.jpg" alt="Ilustración de una puerta verde y un ojo para The Doors of Perception." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/secret-society-collage.jpg" alt="Composición de The Secret Society of Badass con prendas gráficas en verde, azul y lila." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/society-01.webp" alt="Motivos gráficos de ojos, manos y cerebros para la colección." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/society-02.webp" alt="Ilustración de una mano verde con un ojo en la palma." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/society-03.webp" alt="Dos camisetas estampadas fotografiadas juntas." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/society-04.webp" alt="Camiseta blanca de estampación gráfica, fotografiada en el exterior." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/society-05.webp" alt="Camiseta negra con el nombre de la colección en la espalda." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/society-06.webp" alt="Camisetas tie-dye y chaquetas intervenidas junto a la diseñadora." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/society-07.webp" alt="Camiseta tie-dye verde y negra entre las ramas." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/society-08.webp" alt="Look en negro con parches de color en el pantalón." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/society-13.webp" alt="Camiseta blanca estampada junto a un monopatín amarillo." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/society-14.webp" alt="Dos sudaderas grises con los motivos gráficos de The Secret Society of Badass." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/society-15.webp" alt="Página de presentación de Tie Dye and the Secret Society of Badass." loading="lazy" decoding="async"></figure></div>
+      <div class="magazine-controls"><div class="controles"><button type="button" data-anterior disabled>Anterior</button><output aria-live="polite" aria-atomic="true" data-folio>01 / 16</output><button type="button" data-siguiente>Siguiente</button></div></div></div>
+    </section>
+<section class="editorials" id="upcycling" data-lector data-edicion aria-labelledby="upcycling-titulo">
+      <div class="section-head"><div><p class="section-kicker">Dirección creativa · Customización</p><h2 id="upcycling-titulo">Upcycling</h2></div></div>
+      <div class="magazine-deck"><div class="pista pista-capitulo" role="region" tabindex="0" aria-label="Páginas de Upcycling"><figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/1000145439.webp" alt="Reduce, Re-use, Re-cycle, Rewear, Repeat sobre rayas rojas y azules." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/jackets-denim-checkerboard.jpg" alt="Chaqueta vaquera con cuello y canesú de cuadros blancos y negros." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/jackets-through-the-fire.webp" alt="Detalle de una chaqueta customizada con parche Misfits y letras pintadas." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/jackets-red-plaid-stars.webp" alt="Espalda de chaqueta vaquera con cuadros rojos y estrellas doradas." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/upcycling-03.webp" alt="Espalda de una chaqueta rosa con un ojo bordado." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/upcycling-04.webp" alt="Detalle de bordado en la solapa de una chaqueta rosa." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/upcycling-05.webp" alt="Chaqueta vaquera con panel floral multicolor en la espalda." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/upcycling-07.webp" alt="Detalle de la espalda de una chaqueta con cadenas y aplicaciones doradas." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/upcycling-09.webp" alt="Espalda de una chaqueta con un panel tejido de colores." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/upcycling-11.webp" alt="Dos camisetas intervenidas colgadas en un perchero." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/upcycling-12.webp" alt="Chaqueta rosa con un bordado en el pecho." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/upcycling-13.webp" alt="Chaqueta verde y blanca de Visto de Revista." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/upcycling/cazadora-vaquera-bolsillo-fucsia.webp" alt="Cazadora vaquera clara sobre un jersey fucsia, con un parche redondo en el pecho y tela de flores en el cuello y el bolsillo." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/direccion-creativa-jackets-pretty-in-punk.webp" alt="Espalda de una chaqueta negra con el texto «Pretty in Punk», rayas blancas en diagonal y tachuelas." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/upcycling-15.webp" alt="No Fast Fashion, página de detalles en denim y cuero." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/upcycling-16.webp" alt="Primitive, composición punk con una chaqueta negra intervenida." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/upcycling/cazadora-floral-delantero-original-polaroid.png" alt="Polaroid del delantero de la cazadora vaquera en un campo. Los bolsillos coral llevan tiras de tela floral y un ribete de perlas." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/upcycling/cazadora-floral-espalda-polaroid.webp" alt="Polaroid de la misma cazadora de espaldas. Un panel de flores en rosa, amarillo y turquesa ocupa la espalda bajo un pequeño parche." loading="lazy" decoding="async"></figure></div>
+      <div class="magazine-controls"><div class="controles"><button type="button" data-anterior disabled>Anterior</button><output aria-live="polite" aria-atomic="true" data-folio>01 / 18</output><button type="button" data-siguiente>Siguiente</button></div></div></div>
+    </section>
+<section class="editorials" id="rockabilly-way" data-apartados data-abre-panel="rockabilly-way-editorial" aria-labelledby="rockabilly-way-titulo">
+      <span class="ancla-apartado" id="publi-50s" data-abre-panel="publi-50s-panel" aria-hidden="true"></span>
+      <div class="section-head"><div><p class="section-kicker">Editorial · Estilismo</p><h2 id="rockabilly-way-titulo">The Rockabilly Way</h2></div></div>
+      <nav class="apartados" aria-label="Apartados de The Rockabilly Way"><a href="#rockabilly-way" aria-controls="rockabilly-way-editorial" aria-current="location">Editorial</a><a href="#publi-50s" aria-controls="publi-50s-panel">Publi 50s</a></nav>
+      <div id="rockabilly-way-editorial" data-panel-edicion data-edicion data-lector><div class="magazine-deck"><div class="pista pista-capitulo" role="region" tabindex="0" aria-label="Páginas de The Rockabilly Way"><figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/rockabilly-12.webp" alt="Editorial marinera con sombreros, camisetas de rayas y luz de costa." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/rockabilly-way-scooter.jpg" alt="Motocicleta turquesa y detalle del look de su acompañante." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/rockabilly-way-car-seat.jpg" alt="Retrato de una mujer sentada en la parte trasera de un coche clásico." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/rockabilly-way-cadillac.jpg" alt="Mujer junto a la aleta trasera de un Cadillac." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/rockabilly-way-shoes.png" alt="Zapatos rojos y blancos, calcetines blancos y un peine rojo." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/rockabilly-way-vogue-cover.jpg" alt="Página de inspiración Vogue con camiseta marinera, gorra y falda roja." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/rockabilly-way-anna-drinks.webp" alt="Anna con gafas de sol y camisa de cuadros, sosteniendo un vaso." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/rockabilly-way-anna-cadillac.webp" alt="Anna con un vestido rosa junto a un Cadillac rojo." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/rockabilly-way-flamingo-club.png" alt="The Flamingo Club, composición editorial en tonos pastel." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/rockabilly-way-visto-cover.jpg" alt="Página de Visto de Revista con una modelo sobre un coche clásico." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/rockabilly-01.webp" alt="Vestido rosa entre palmeras bajo un cielo azul." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/rockabilly-09.webp" alt="Retrato de moda en tonos cálidos, con un velo claro." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/rockabilly-way-final-spread.jpg" alt="Página de cierre de The Rockabilly Way con el título integrado en la fotografía." loading="lazy" decoding="async"></figure></div>
+      <div class="magazine-controls"><div class="controles"><button type="button" data-anterior disabled>Anterior</button><output aria-live="polite" aria-atomic="true" data-folio>01 / 13</output><button type="button" data-siguiente>Siguiente</button></div></div></div></div><section id="publi-50s-panel" data-panel-edicion data-edicion data-lector aria-labelledby="publi-50s-titulo" hidden>
+          <h3 id="publi-50s-titulo" class="solo-lectores">Publi 50s</h3><div class="magazine-deck"><div class="pista pista-capitulo" role="region" tabindex="0" aria-label="Páginas de Publi 50s"><figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/identidad-visto-08.webp" alt="Moodboard de publicidad con referencias de moda de los años cincuenta." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/rockabilly-06.webp" alt="Editorial de inspiración publicitaria de los años cincuenta con un conjunto rosa." loading="lazy" decoding="async"></figure></div>
+      <div class="magazine-controls"><div class="controles"><button type="button" data-anterior disabled>Anterior</button><output aria-live="polite" aria-atomic="true" data-folio>01 / 02</output><button type="button" data-siguiente>Siguiente</button></div></div></div></section>
+    </section>
+<section class="editorials" id="no-rain-no-flowers" data-lector data-edicion aria-labelledby="no-rain-no-flowers-titulo">
+      <div class="section-head"><div><p class="section-kicker">Diseño · Upcycling</p><h2 id="no-rain-no-flowers-titulo">No Rain No Flowers</h2></div></div>
+      <div class="magazine-deck"><div class="pista pista-capitulo" role="region" tabindex="0" aria-label="Páginas de No Rain No Flowers"><figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/no-rain-01.webp" alt="No Rain No Flowers, collage de prendas intervenidas, flores, arcoíris y retratos." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/identidad-visto-04.webp" alt="Etiqueta No Rain No Flowers con una margarita." loading="lazy" decoding="async"></figure></div>
+      <div class="magazine-controls"><div class="controles"><button type="button" data-anterior disabled>Anterior</button><output aria-live="polite" aria-atomic="true" data-folio>01 / 02</output><button type="button" data-siguiente>Siguiente</button></div></div></div>
+    </section>
+<section class="editorials" id="life-is-tricky" data-lector data-edicion aria-labelledby="life-is-tricky-titulo">
+      <div class="section-head"><div><p class="section-kicker">Diseño · Customización</p><h2 id="life-is-tricky-titulo">Life is tricky (Stay in your magic)</h2></div></div>
+      <div class="magazine-deck"><div class="pista pista-capitulo" role="region" tabindex="0" aria-label="Páginas de Life is tricky (Stay in your magic)"><figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/vida-coleccion.webp" alt="Collage de la colección Life is tricky (Stay in your magic) con camisetas tie-dye y chaquetas con aplicaciones y bordados." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/society-09.webp" alt="Modelo con una chaqueta negra de Jimi Hendrix y vaqueros sobre fondo lila." loading="lazy" decoding="async"></figure></div>
+      <div class="magazine-controls"><div class="controles"><button type="button" data-anterior disabled>Anterior</button><output aria-live="polite" aria-atomic="true" data-folio>01 / 02</output><button type="button" data-siguiente>Siguiente</button></div></div></div>
+    </section>
+<section class="editorials" id="david-bowie" data-lector data-edicion aria-labelledby="david-bowie-titulo">
+      <div class="section-head"><div><p class="section-kicker">Referencias · Dirección creativa</p><h2 id="david-bowie-titulo">David Bowie and the Owl Eye · Pretty in Punk</h2></div></div>
+      <div class="magazine-deck"><div class="pista pista-capitulo" role="region" tabindex="0" aria-label="Páginas de David Bowie and the Owl Eye · Pretty in Punk"><figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/pretty-in-punk/retrato-chaqueta-dorada.webp" alt="Retrato con lazo negro, chaqueta de solapas doradas y camiseta de David Bowie sobre un fondo oscuro difuminado." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/pretty-in-punk/vestido-metalizado.webp" alt="La modelo posa en un sillón ante una librería con un vestido color bronce con tachuelas." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/pretty-in-punk/vestido-cadenas.webp" alt="Retrato a contraluz con un vestido claro de encaje y cadenas dispuestas sobre el torso." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/bowie-02.webp" alt="Retrato en blanco y negro con las manos enmarcando la mirada." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/pretty-in-punk.webp" alt="Collage «Pretty in Punk» con la cazadora de David Bowie, la publicación de ACOTEX y el rótulo «Estilismo publicado»." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/bowie-03.webp" alt="Espalda de una cazadora vaquera con una fotografía de David Bowie en el escenario fijada con imperdibles." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/bowie-01.webp" alt="Lámina de inspiración «David Bowie and the Owl Eye by Mick Rock» con tres imágenes del gesto de enmarcar los ojos con las manos." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/pretty-in-punk/acotex-portada.webp" alt="Portada de ACOTEX con el retrato en blanco y negro, la cabecera amarilla y el titular «Cool Hunting»." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/pretty-in-punk/acotex-doble-pagina.webp" alt="Composición con la portada de ACOTEX y la página de editorial y sumario de la revista." loading="lazy" decoding="async"></figure></div>
+      <div class="magazine-controls"><div class="controles"><button type="button" data-anterior disabled>Anterior</button><output aria-live="polite" aria-atomic="true" data-folio>01 / 09</output><button type="button" data-siguiente>Siguiente</button></div></div></div>
+    </section>
+<section class="editorials" id="gianni-vibez" data-lector data-edicion aria-labelledby="gianni-vibez-titulo">
+      <div class="section-head"><div><p class="section-kicker">Diseño · Estilismo</p><h2 id="gianni-vibez-titulo">Gianni Vibez</h2></div></div>
+      <div class="magazine-deck"><div class="pista pista-capitulo" role="region" tabindex="0" aria-label="Páginas de Gianni Vibez"><figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/upcycling-10.webp" alt="Gianni Vibez, dos vistas de una chaqueta vaquera customizada." loading="lazy" decoding="async"></figure></div>
+      <div class="magazine-controls"><div class="controles"><output aria-live="polite" aria-atomic="true" data-folio>01 / 01</output></div></div></div>
+    </section>
+<section class="editorials" id="the-sartorialist" data-lector data-edicion aria-labelledby="the-sartorialist-titulo">
+      <div class="section-head"><div><p class="section-kicker">Street style · Estilismo</p><h2 id="the-sartorialist-titulo">The Sartorialist</h2></div></div>
+      <div class="magazine-deck"><div class="pista pista-capitulo" role="region" tabindex="0" aria-label="Páginas de The Sartorialist"><figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/sartorialist-02.webp" alt="The Sartorialist, tres retratos de sastrería en azul." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/sartorialist-01.webp" alt="Fotografía de street style con abrigo marrón y vaqueros." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/sartorialist-03.webp" alt="Retrato de calle con abrigo en medio del movimiento de los peatones." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/sartorialist-04.webp" alt="Retrato con traje azul marino y pañuelo blanco en el bolsillo." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/sartorialist-05.webp" alt="Traje azul marino con corbata roja y pañuelo blanco." loading="lazy" decoding="async"></figure>
+<figure class="pagina" ><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/sartorialist-06.webp" alt="Sastrería azul con chaleco y cuello de contraste." loading="lazy" decoding="async"></figure></div>
+      <div class="magazine-controls"><div class="controles"><button type="button" data-anterior disabled>Anterior</button><output aria-live="polite" aria-atomic="true" data-folio>01 / 06</output><button type="button" data-siguiente>Siguiente</button></div></div></div>
+    </section>
+    <section class="editorials" id="visto-metaverso" aria-labelledby="nombre-metaverso">
+      <div class="section-head"><div><p class="section-kicker">Experiencia editorial digital</p><h2 id="nombre-metaverso">Visto Metaverso</h2></div><div class="section-intro"><p>En Visto Metaverso partimos de fotografías de prendas reales para crear estilismos con criterio propio y presentarlos en escenarios digitales diseñados para la revista. Cualquier marca puede participar en el lookbook enviándonos fotografías de sus prendas.</p>
+<p>Queremos construir una comunidad de marcas que confíen en nuestras propuestas y compartan nuestra visión editorial. Además de aportar imágenes de sus colecciones, pueden patrocinar futuras ediciones del lookbook.</p></div></div>
+      <div class="project-kicker"><strong>Lookbook Metaverso</strong><span>Looks 01—05</span></div>
+      <div class="virtual-store" data-lector data-looks>
+        <img class="showroom-brand" src="/visto-de-revista-wordmark.png" alt="Visto de Revista" width="2172" height="724" loading="lazy">
+        <div class="showroom-layout"><div class="look-display"><div class="pista look-frame" role="region" aria-label="Looks de Visto Metaverso" tabindex="0"><figure class="pagina" id="metaverse-look-01" data-titulo="Cárdigan gris y bolso naranja" data-texto="Un estilismo urbano presentado en el espacio virtual de la revista."><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/metaverse-look-01.jpg" alt="Cárdigan gris de cuello negro, vaqueros negros, zapatillas plateadas y bolso naranja y negro." loading="lazy" decoding="async"></figure>
+<figure class="pagina" id="metaverse-look-02" data-titulo="Cuero negro y punto rosa" data-texto="Contraste de texturas, denim amplio y una silueta urbana."><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/metaverse-look-02.png" alt="Chaqueta de cuero negra, punto rosa, vaqueros anchos y zapatillas." loading="lazy" decoding="async"></figure>
+<figure class="pagina" id="metaverse-look-03" data-titulo="Cuadros amarillos" data-texto="Una chaqueta de cuadros aporta color a una combinación relajada."><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/metaverse-look-03.jpg" alt="Chaqueta de cuadros amarillos, pantalón beige y zapatillas." loading="lazy" decoding="async"></figure>
+<figure class="pagina" id="metaverse-look-04" data-titulo="Abrigo negro y bufanda" data-texto="Capas urbanas y un acento gráfico en el estampado de la bufanda."><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/metaverse-look-04.jpg" alt="Abrigo negro con capucha gris, bufanda de cuadros y vaqueros." loading="lazy" decoding="async"></figure>
+<figure class="pagina" id="metaverse-look-05" data-titulo="Camiseta gráfica y vaqueros grises" data-texto="La modelo lleva las gafas ovaladas del personaje. El damero de la camiseta se extiende al fondo."><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/metaverse-look-05.png" alt="Modelo de frente con camiseta blanca estampada, gafas negras ovaladas, vaqueros gris topo y zapatillas negras de lengüeta blanca sobre un fondo de damero." loading="lazy" decoding="async"></figure></div></div>
+          <div class="look-panel"><p class="look-kicker">Selección digital · Visto de Revista</p><h3 data-titulo-actual>Cárdigan gris y bolso naranja</h3><p data-texto-actual>Un estilismo urbano presentado en el espacio virtual de la revista.</p><div class="controles"><button type="button" data-anterior disabled>Look anterior</button><output aria-live="polite" aria-atomic="true" data-folio>01 / 05</output><button type="button" data-siguiente>Siguiente look</button></div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <section class="brand-collaborations" id="marcas" aria-labelledby="marcas-titulo"><div class="page brand-collaborations-inner">
+    <div><p class="section-kicker">Propuestas editoriales</p><h2 id="marcas-titulo">Colaboraciones con marcas</h2></div>
+    <div><p class="brand-intro">Visto de Revista desarrolla propuestas visuales para marcas que quieren presentar sus colecciones con una identidad clara y una mirada editorial propia.</p><div class="brand-offerings"><article><h3>Editoriales y campañas</h3><p>Concepto, estilismo y dirección de imagen para construir un relato alrededor de una colección.</p></article>
+<article><h3>Lookbooks digitales</h3><p>Presentación de looks en una experiencia online secuencial, cuidada y coherente con la marca.</p></article>
+<article><h3>Lookbook Metaverso</h3><p>Las firmas pueden proponer prendas enviando fotografías de su colección o patrocinar una edición del lookbook.</p></article></div><p class="brand-process">Cada colaboración se concreta a medida: objetivo, prendas, equipo, calendario y entregables acordados antes de empezar.</p><a class="button brand-contact" href="mailto:hola@blancapascua.com?subject=Propuesta%20de%20colaboraci%C3%B3n%20con%20Visto%20de%20Revista">Proponer una colaboración</a></div>
+  </div></section>
+  <section class="about" id="sobre-visto" aria-labelledby="sobre-visto-titulo">
+    <div class="page about-inner">
+      <div><p class="section-kicker">Sobre Visto de Revista</p><h2 id="sobre-visto-titulo">Una mirada compartida, una dirección común.</h2></div>
+      <div class="about-text">
+        <p class="about-copy">Somos un fanzine independiente de moda y cultura visual. En nuestras producciones editoriales experimentamos con el estilismo, la fotografía y el upcycling.</p>
+        <p>Desarrollamos propuestas de estilismo conectadas con la identidad y el concepto de cada proyecto. Desde la selección de prendas y la creación de looks hasta la coordinación del vestuario durante la sesión, cuidamos que la idea funcione también ante la cámara.</p>
+        <section><h3>Estilismo para producciones</h3><p>Para editoriales, campañas, lookbooks, ecommerce y sesiones de fotos o vídeo.</p>
+<p>A partir del briefing desarrollamos la propuesta visual y seleccionamos prendas, accesorios y referencias. Según la producción, también buscamos y coordinamos los looks, preparamos el vestuario y supervisamos el estilismo durante la sesión.</p>
+<p>Adaptamos cada propuesta al proyecto y la presupuestamos según el número de looks, las jornadas, la búsqueda de prendas y los desplazamientos necesarios.</p></section>
+<section><h3>Desarrollo de concepto e imagen</h3><p>Definimos la dirección visual de una sesión o un proyecto. La propuesta puede incluir referencias, un moodboard, looks y criterios de imagen coherentes con la identidad del proyecto.</p></section>
+      </div>
     </div>
-  </main>
-</body>
-</html>
+  </section>
+  <section class="collaborate" id="colabora" aria-labelledby="colabora-titulo"><div class="page collaborate-grid"><div><p class="section-kicker">Colaboraciones</p><h2 id="colabora-titulo">Equipo creativo</h2></div><div class="collaborate-copy"><p>Reunimos profesionales para producciones independientes.</p>
+<p>Comparte tu portfolio si reconoces este lenguaje.</p><div class="actions"><a class="button primary" href="mailto:hola@blancapascua.com?subject=Colaborar%20con%20Visto%20de%20Revista">Escríbenos</a></div></div></div></section>
+</main>
+<footer class="page pie-revista">
+  <section class="contact" id="contacto" aria-label="Contacto editorial">
+    <p class="section-kicker">Contacto editorial</p>
+    <div class="contacto-pie"><a class="mail" href="mailto:hola@blancapascua.com">hola@blancapascua.com</a><a class="button" href="portfolio.html">Ver portfolio de Blanca Pascua</a></div>
+  </section>
+  <div class="creditos"><span>© Visto de Revista · 2026</span><a href="#inicio">Volver al inicio</a></div>
+</footer>
+
+  </div>
+</body></html>

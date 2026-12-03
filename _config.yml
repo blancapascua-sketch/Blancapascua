@@ -1,8 +1,37 @@
-# Durante las obras, el dominio solo publica el aviso y su logotipo.
 exclude:
   - "*"
 include:
-  - CNAME
-  - index.html
   - 404.html
+  - CNAME
+  - acceso.js
+  - edicion.css
+  - index.html
+  - intro.js
+  - lectura.js
+  - letras-intro.webp
+  - portada-teddy-grrrls.webp
+  - portfolio.html
+  - proyecto-david-bowie.html
+  - proyecto-drive-bierzo.html
+  - proyecto-editorial-marinera.html
+  - proyecto-gianni-vibez.html
+  - proyecto-identidad-visto.html
+  - proyecto-las-blondies.html
+  - proyecto-life-is-tricky.html
+  - proyecto-me.html
+  - proyecto-no-rain-no-flowers.html
+  - proyecto-publi-50s.html
+  - proyecto-referencias.html
+  - proyecto-rockabilly-way.html
+  - proyecto-school-project.html
+  - proyecto-secret-society.html
+  - proyecto-some-snaps.html
+  - proyecto-streetwear.html
+  - proyecto-teddy-girls.html
+  - proyecto-the-sartorialist.html
+  - proyecto-upcycling.html
+  - proyecto-vestuario-en-television.html
+  - proyecto-visual-merchandising.html
+  - revista.css
+  - sobre-mi.png
   - visto-de-revista-wordmark.png
