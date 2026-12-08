@@ -24,6 +24,23 @@ html.probador-en-dominio,html.probador-en-dominio body{margin:0;overflow:hidden;
 </style>
 <script>if(new URLSearchParams(location.search).has('probador')){document.documentElement.classList.add('probador-en-dominio');document.title='Visto Metaverso · El Probador';}</script>
   <style id="fugazi-nota-css">.nota-fugazi{margin-top:clamp(2rem,5vw,5rem);border-top:1px solid var(--ink);scroll-margin-top:9rem}.nota-fugazi h4{font-family:Georgia,serif;font-weight:600;line-height:1.13;font-size:clamp(1.45rem,3.8vw,2.4rem);margin:clamp(1.6rem,4vw,2.8rem) 0 1rem}.nota-fugazi figure{margin:0;min-width:0}.nota-fugazi img{display:block;width:100%;height:auto;object-fit:contain}.nota-fugazi figcaption{font-size:.77rem;line-height:1.45;margin:.45rem 0 1rem}.fugazi-portada{max-width:48rem}.fugazi-escena,.fugazi-camiseta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.65rem,3vw,2rem);align-items:start;max-width:48rem}.fugazi-escena .nota-texto{margin-top:0}.fugazi-escena p:first-child{margin-top:0}@media(max-width:620px){.fugazi-escena{grid-template-columns:minmax(0,1fr)}.fugazi-escena figure{max-width:23rem}}</style>
+<style id="moda-indice-css">
+  #sumario .titulo-moda{display:none}
+  #moda:target #sumario .titulo-sumario,#moda:target #sumario > .enlace-notas{display:none}
+  #moda:target #sumario .titulo-moda{display:inline}
+</style>
+<style id="ajuste-rebordes-upcycling">
+:is(img[src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/jackets-through-the-fire.webp"],img[src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/upcycling/cazadora-vaquera-bolsillo-fucsia.webp"],img[src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/jackets-red-plaid-stars.webp"]){object-view-box:inset(0 0 .78125% 0)}
+@supports not (object-view-box: inset(0 0 .78125% 0)){
+ @supports (width:1cqw) and selector(:has(img)){
+ :is(.pagina,#ampliacion):has(>:is(img[src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/jackets-through-the-fire.webp"],img[src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/upcycling/cazadora-vaquera-bolsillo-fucsia.webp"],img[src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/jackets-red-plaid-stars.webp"])){container-type:size}
+ img[src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/jackets-through-the-fire.webp"]{--ancho-foto:1050}
+ img[src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/upcycling/cazadora-vaquera-bolsillo-fucsia.webp"]{--ancho-foto:1273}
+ img[src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/jackets-red-plaid-stars.webp"]{--ancho-foto:1017}
+ :is(.pagina,#ampliacion)>:is(img[src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/jackets-through-the-fire.webp"],img[src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/upcycling/cazadora-vaquera-bolsillo-fucsia.webp"],img[src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/jackets-red-plaid-stars.webp"]){--alto-foto-visible:min(100cqh,100cqw * 1536 / var(--ancho-foto));clip-path:inset(0 0 calc(50% - var(--alto-foto-visible) * .4921875) 0)}
+ }
+}
+</style>
 </head><body>
   <div id="sitio"><a class="salto" href="#contenido">Saltar al contenido</a>
 <div class="intro-revista" id="intro-revista" aria-hidden="true" hidden>
@@ -36,7 +53,7 @@ html.probador-en-dominio,html.probador-en-dominio body{margin:0;overflow:hidden;
   <button type="button" class="abrir-menu" aria-haspopup="dialog" aria-controls="menu-edicion" aria-expanded="false"><span aria-hidden="true"></span>Menú</button>
   <div class="firma-edicion">
     <a class="firma-logo" href="#portada"><img src="/visto-de-revista-wordmark.png" width="2172" height="724" alt="Visto de Revista"></a>
-    <span class="temas-edicion"><span><a href="#some-notes" class="tema-enlace">FANZINE</a><span aria-hidden="true"> · </span>MODA<span aria-hidden="true"> · </span><a href="#visto-metaverso" class="tema-enlace">METAVERSO</a></span><span class="separador-temas" aria-hidden="true"> · </span><span><a href="#upcycling" class="tema-enlace">UPCYCLING</a><span aria-hidden="true"> · </span>COOLHUNTING</span></span>
+    <span class="temas-edicion"><span><a href="#some-notes" class="tema-enlace">FANZINE</a><span aria-hidden="true"> · </span><a href="#moda" class="tema-enlace">MODA</a><span aria-hidden="true"> · </span><a href="#visto-metaverso" class="tema-enlace">METAVERSO</a></span><span class="separador-temas" aria-hidden="true"> · </span><span><a href="#upcycling" class="tema-enlace">UPCYCLING</a><span aria-hidden="true"> · </span>COOLHUNTING</span></span>
   </div>
   <nav class="accesos-edicion" aria-label="Accesos rápidos"><a href="#sumario">Sumario</a></nav>
 </header>
@@ -143,8 +160,9 @@ html.probador-en-dominio,html.probador-en-dominio body{margin:0;overflow:hidden;
     <div class="magazine-controls"><a class="titulo-pagina" href="#sumario" data-titulo-actual>Ver sumario</a><div class="controles"><button type="button" data-rotacion aria-controls="fotos-portada" aria-label="Pausar carrusel">Pausar</button><button type="button" data-anterior>Anterior</button><output aria-live="off" aria-atomic="true" data-folio>01 / 79</output><button type="button" data-siguiente>Siguiente</button></div></div>
   </section>
   <div class="page">
+    <div id="moda">
     <section class="archive" id="sumario" aria-labelledby="sumario-titulo">
-      <div class="archive-head"><h2 id="sumario-titulo">Sumario</h2><p>Producción editorial<br>Estilismo · Dirección de imagen</p></div>
+      <div class="archive-head"><h2 id="sumario-titulo"><span class="titulo-sumario">Sumario</span><span class="titulo-moda">Moda</span></h2><p>Producción editorial<br>Estilismo · Dirección de imagen</p></div>
       <nav class="indice-fotos" aria-label="Editoriales de Visto de Revista"><a class="ficha-visual" href="#teddy-girls"><img class="foto-indice" src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/teddy-girls-last-of-teddy-girls.webp" alt="" loading="lazy" decoding="async"><span class="nombre-ficha">Teddy Girls</span></a>
 <a class="ficha-visual" href="#secret-society"><img class="foto-indice" src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/society-16.webp" alt="" loading="lazy" decoding="async"><span class="nombre-ficha">The Secret Society of Badass</span></a>
 <a class="ficha-visual" href="#upcycling"><img class="foto-indice" src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/1000145439.webp" alt="" loading="lazy" decoding="async"><span class="nombre-ficha">Upcycling</span></a>
@@ -156,6 +174,7 @@ html.probador-en-dominio,html.probador-en-dominio body{margin:0;overflow:hidden;
 <a class="ficha-visual" href="#the-sartorialist"><img class="foto-indice" src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/sartorialist-02.webp" alt="" loading="lazy" decoding="async"><span class="nombre-ficha">The Sartorialist</span></a></nav>
       <a class="enlace-notas" href="#some-notes" lang="en">Some notes</a>
     </section>
+    </div>
     <section class="manifesto" id="manifiesto" aria-labelledby="manifiesto-titulo">
       <div class="manifesto-inner" id="la-revista"><div><p class="section-kicker">Manifiesto editorial</p><h2 id="manifiesto-titulo">No esperamos a que nos den un espacio. Creamos el nuestro.</h2></div><div class="manifesto-copy"><p>Visto de Revista cruza moda, fotografía, música, arte y contracultura. Busca historias en las prendas, en los materiales y en las referencias que permanecen. Cada estilismo parte de una identidad; cada detalle construye una imagen con carácter y referencia a sus propios códigos.</p>
 <p>Cada idea convoca a profesionales y talentos que reconocen su lenguaje. El equipo aporta su oficio y su mirada; creamos editoriales independientes y las publicamos bajo una dirección artística común.</p>
