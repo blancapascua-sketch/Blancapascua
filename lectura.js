@@ -19,6 +19,8 @@
   }
 
   function prepararRotacion(pista, boton, folio, avanzar) {
+    const tiempo = Number(boton.dataset.rotacion);
+    const intervalo = Number.isFinite(tiempo) && tiempo >= 2500 ? tiempo : 5000;
     const menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
     let enMarcha = !menosMovimiento.matches;
     let visible = false;
@@ -31,7 +33,7 @@
         temporizador = setTimeout(() => {
           avanzar(!menosMovimiento.matches);
           programar();
-        }, 5000);
+        }, intervalo);
       }
     }
 
