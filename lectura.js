@@ -25,7 +25,9 @@
     let enMarcha = !menosMovimiento.matches;
     let visible = false;
     let pulsando = false;
+    let focoEnFoto = false;
     let temporizador;
+    const esPortada = pista.id === 'fotos-portada';
     let reposoHasta = 0;
     const reposo = Math.max(0, Number(boton.dataset.reposo) || 0);
 
@@ -36,7 +38,7 @@
 
     function programar() {
       clearTimeout(temporizador);
-      if (enMarcha && visible && !pulsando && !document.hidden) {
+      if (enMarcha && visible && !pulsando && !focoEnFoto && !document.hidden) {
         temporizador = setTimeout(() => {
           avanzar(!menosMovimiento.matches);
           programar();
@@ -64,9 +66,21 @@
       if (menosMovimiento.matches) reproducir(false);
     });
     const lector = pista.closest('[data-lector]');
-    lector.addEventListener('focusin', evento => {
-      if (evento.target !== boton && evento.target.matches(':focus-visible')) reproducir(false);
-    });
+    function revisarFoco(destino) {
+      // A keyboard reader can open a photo without it moving out from under them.
+      // Focusing the carousel itself (e.g. on entry) does not stop autoplay.
+      focoEnFoto = destino instanceof Element && lector.contains(destino)
+        && destino !== boton && destino.matches('a:focus-visible');
+      programar();
+    }
+    if (esPortada) {
+      lector.addEventListener('focusin', evento => revisarFoco(evento.target));
+      lector.addEventListener('focusout', evento => revisarFoco(evento.relatedTarget));
+    } else {
+      lector.addEventListener('focusin', evento => {
+        if (evento.target !== boton && evento.target.matches(':focus-visible')) reproducir(false);
+      });
+    }
     if (reposo) {
       lector.addEventListener('click', evento => {
         if (evento.target.closest('[data-anterior], [data-siguiente]')) descansar();
@@ -79,12 +93,17 @@
     window.addEventListener('pointerup', soltar);
     window.addEventListener('pointercancel', soltar);
     window.addEventListener('blur', soltar);
-    pista.addEventListener('scroll', programar, { passive: true });
+    // A programmed slide emits scroll events too. Don't let those keep
+    // pushing the next rotation back; only a human scroll earns extra time.
+    pista.addEventListener('scroll', () => {
+      if (!esPortada || pulsando || performance.now() < reposoHasta) programar();
+    }, { passive: true });
     document.addEventListener('visibilitychange', programar);
+    const umbral = esPortada ? 0.15 : 0.3;
     new IntersectionObserver(([entrada]) => {
-      visible = entrada.intersectionRatio >= 0.3;
+      visible = entrada.intersectionRatio >= umbral;
       programar();
-    }, { threshold: 0.3 }).observe(pista);
+    }, { threshold: umbral }).observe(pista);
     reproducir(enMarcha);
   }
 
