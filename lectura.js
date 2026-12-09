@@ -326,6 +326,7 @@
   "Lookbook Metaverso": "Metaverse Lookbook",
   "Selección digital · Visto de Revista": "Digital selection · Visto de Revista",
   "Un estilismo urbano presentado en el espacio virtual de la revista.": "A streetwear look presented in the magazine’s virtual space.",
+  "Outfit de la estilista": "The stylist’s outfit",
   "Look anterior": "Previous look",
   "Siguiente look": "Next look",
   "La marca propone una prenda de su colección y nos envía fotografías y el enlace a su ficha de producto. La combinamos con piezas de archivo y de otras firmas para el lookbook de Visto Metaverso.": "A brand suggests a garment from its collection and sends us photos and a product link. For the Visto Metaverso lookbook, we style it with archive pieces and garments from other labels.",
