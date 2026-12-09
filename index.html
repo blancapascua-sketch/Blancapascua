@@ -9,7 +9,7 @@
   <meta property="og:title" content="Visto de Revista">
   <meta property="og:url" content="https://blancapascua.com/">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Visto de Revista", "url": "https://blancapascua.com/"}</script>
-  <link rel="stylesheet" href="revista.css"><link rel="stylesheet" href="edicion.css"><link rel="stylesheet" href="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/some-notes.css"><script defer src="lectura.js?v=idioma-es-en-2"></script>
+  <link rel="stylesheet" href="revista.css"><link rel="stylesheet" href="edicion.css"><link rel="stylesheet" href="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/some-notes.css"><script defer src="lectura.js?v=portada-deslizamiento-1"></script>
   <link rel="stylesheet" href="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/visto-metaverso/editorial.css">
   <style>.nota-led{margin-top:clamp(2rem,5vw,5rem);border-top:1px solid var(--ink)}.nota-led img{height:auto;object-fit:contain}#visto-led-zeppelin{scroll-margin-top:6rem}</style>
   <style>.firma-edicion .firma-logo{display:block}.firma-edicion .tema-enlace{display:inline-flex;align-items:center;min-height:24px;color:inherit;text-decoration:none}.firma-edicion .tema-enlace:hover,.firma-edicion .tema-enlace:focus-visible{text-decoration:underline;text-underline-offset:.18em}.firma-edicion .tema-enlace:focus-visible{outline:2px solid currentColor;outline-offset:2px}@media(max-width:30rem){:root{--alto-cabecera:5.75rem}}</style>
@@ -84,6 +84,13 @@ html.probador-en-dominio,html.probador-en-dominio body{margin:0;overflow:hidden;
 }
 @media(prefers-reduced-motion:reduce){#mascota-visto *{animation:none!important}#mascota-visto .mv-portal{display:none}}
 </style>
+  <style id="deslizamiento-portada-css">
+    #fotos-portada {-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+    #fotos-portada > .pagina {scroll-snap-stop:normal}
+    @media (prefers-reduced-motion:reduce) {
+      #fotos-portada {scroll-behavior:auto}
+    }
+  </style>
 </head><body>
   <div id="sitio"><a class="salto" href="#contenido">Saltar al contenido</a>
 <div class="intro-revista" id="intro-revista" aria-hidden="true" hidden>
@@ -203,7 +210,7 @@ html.probador-en-dominio,html.probador-en-dominio body{margin:0;overflow:hidden;
 <figure class="pagina" data-titulo="The Rockabilly Way" data-destino="#rockabilly-way"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/rockabilly-way-scooter.jpg" alt="Motocicleta turquesa y detalle del look de su acompañante." loading="lazy" decoding="async"></figure>
 <figure class="pagina" data-titulo="Upcycling" data-destino="#upcycling"><img src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/upcycling-04.webp" alt="Detalle de bordado en la solapa de una chaqueta rosa." loading="lazy" decoding="async"></figure>
     </div>
-    <div class="magazine-controls"><a class="titulo-pagina enlace-apartado-portada" href="#sumario" data-titulo-actual>Ver sumario</a><div class="controles"><button type="button" data-rotacion="3000" aria-controls="fotos-portada" aria-label="Pausar carrusel">Pausar</button><button type="button" data-anterior>Anterior</button><output aria-live="off" aria-atomic="true" data-folio>01 / 81</output><button type="button" data-siguiente>Siguiente</button></div></div>
+    <div class="magazine-controls"><a class="titulo-pagina enlace-apartado-portada" href="#sumario" data-titulo-actual>Ver sumario</a><div class="controles"><button type="button" data-rotacion="4500" data-reposo="8000" aria-controls="fotos-portada" aria-label="Pausar carrusel">Pausar</button><button type="button" data-anterior>Anterior</button><output aria-live="off" aria-atomic="true" data-folio>01 / 81</output><button type="button" data-siguiente>Siguiente</button></div></div>
   </section>
   <div class="page">
     <div id="moda">

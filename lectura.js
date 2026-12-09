@@ -26,6 +26,13 @@
     let visible = false;
     let pulsando = false;
     let temporizador;
+    let reposoHasta = 0;
+    const reposo = Math.max(0, Number(boton.dataset.reposo) || 0);
+
+    function descansar() {
+      reposoHasta = performance.now() + reposo;
+      programar();
+    }
 
     function programar() {
       clearTimeout(temporizador);
@@ -33,12 +40,13 @@
         temporizador = setTimeout(() => {
           avanzar(!menosMovimiento.matches);
           programar();
-        }, intervalo);
+        }, intervalo + Math.max(0, reposoHasta - performance.now()));
       }
     }
 
     function reproducir(estado) {
       enMarcha = estado;
+      reposoHasta = 0;
       boton.textContent = estado ? 'Pausar' : 'Reproducir';
       boton.setAttribute('aria-label', boton.textContent + ' carrusel');
       folio.setAttribute('aria-live', estado ? 'off' : 'polite');
@@ -48,16 +56,25 @@
     function soltar() {
       if (!pulsando) return;
       pulsando = false;
-      programar();
+      descansar();
     }
 
     boton.addEventListener('click', () => reproducir(!enMarcha));
     menosMovimiento.addEventListener('change', () => {
       if (menosMovimiento.matches) reproducir(false);
     });
-    pista.closest('[data-lector]').addEventListener('focusin', evento => {
+    const lector = pista.closest('[data-lector]');
+    lector.addEventListener('focusin', evento => {
       if (evento.target !== boton && evento.target.matches(':focus-visible')) reproducir(false);
     });
+    if (reposo) {
+      lector.addEventListener('click', evento => {
+        if (evento.target.closest('[data-anterior], [data-siguiente]')) descansar();
+      });
+      pista.addEventListener('wheel', evento => {
+        if (Math.abs(evento.deltaX) > Math.abs(evento.deltaY) || evento.shiftKey) descansar();
+      }, { passive: true });
+    }
     pista.addEventListener('pointerdown', () => { pulsando = true; programar(); });
     window.addEventListener('pointerup', soltar);
     window.addEventListener('pointercancel', soltar);
@@ -122,13 +139,16 @@
       if (anchoPagina) mostrar(limitar(Math.round(pista.scrollLeft / anchoPagina)));
     }
 
-    anterior?.addEventListener('click', () => ir(actual - 1));
-    siguiente?.addEventListener('click', () => ir(actual + 1));
+    const portada = pista.id === 'fotos-portada';
+    const movimientoReducido = portada && window.matchMedia('(prefers-reduced-motion: reduce)');
+    const moverConControl = delta => ir(actual + delta, portada && !movimientoReducido.matches);
+    anterior?.addEventListener('click', () => moverConControl(-1));
+    siguiente?.addEventListener('click', () => moverConControl(1));
     lector.addEventListener('keydown', evento => {
       if (evento.altKey || evento.ctrlKey || evento.metaKey) return;
       if (evento.key === 'ArrowLeft' || evento.key === 'ArrowRight') {
         evento.preventDefault();
-        ir(actual + (evento.key === 'ArrowRight' ? 1 : -1));
+        moverConControl(evento.key === 'ArrowRight' ? 1 : -1);
       }
     });
     pista.addEventListener('scroll', () => {
