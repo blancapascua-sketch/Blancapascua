@@ -91,6 +91,13 @@ html.probador-en-dominio,html.probador-en-dominio body{margin:0;overflow:hidden;
       #fotos-portada {scroll-behavior:auto}
     }
   </style>
+<style>
+#prototipos {margin-top:clamp(3rem,6vw,6rem);scroll-margin-top:6rem}
+.vm-prototipos {display:grid;grid-template-columns:1fr .66667fr 1.38685fr;align-items:start;gap:clamp(12px,1.8vw,32px)}
+.vm-prototipos a {display:block;cursor:zoom-in;min-width:0}
+.vm-prototipos img {display:block;width:100%;height:auto}
+@media(max-width:760px){.vm-prototipos {grid-template-columns:1fr;gap:1.75rem}}
+</style>
 </head><body>
   <div id="sitio"><a class="salto" href="#contenido">Saltar al contenido</a>
 <div class="intro-revista" id="intro-revista" aria-hidden="true" hidden>
@@ -519,6 +526,12 @@ html.probador-en-dominio,html.probador-en-dominio body{margin:0;overflow:hidden;
 <figure class="pagina" id="metaverse-look-07" data-titulo="cloudy palette" data-texto="Punto azul, plumífero corto y vaquero recto. Slip-ons de Visto de Revista."><img src="/metaverse-look-07-cloudy-palette.webp" width="1024" height="1536" alt="Modelo con sombrero negro, plumífero azul y negro, cárdigan azul, vaquero recto, bolso de flores y zapatillas blancas." loading="lazy" decoding="async"></figure></div></div>
           <div class="look-panel"><p class="look-kicker">Selección digital · Visto de Revista</p><h3 data-titulo-actual>🍊 🩶</h3><p data-texto-actual>Outfit de la estilista</p><div class="controles"><button type="button" data-anterior disabled>Look anterior</button><output aria-live="polite" aria-atomic="true" data-folio>01 / 07</output><button type="button" data-siguiente>Siguiente look</button></div></div>
         </div>
+      </div>
+      <div class="project-kicker" id="prototipos"><strong>Prototipos de colaboración</strong></div>
+      <div class="vm-prototipos">
+        <a href="/vm-prototipo-dickies.webp"><img src="/vm-prototipo-dickies.webp" width="2400" height="2400" loading="lazy" alt="Dickies · Cartel ilustrado con camisa de cuadros y zapatillas Visto de Revista"></a>
+        <a href="/vm-prototipo-carhartt.webp"><img src="/vm-prototipo-carhartt.webp" width="1024" height="1536" loading="lazy" alt="Carhartt WIP · Heart of Workwear"></a>
+        <a href="/vm-prototipo-north-face.jpeg"><img src="/vm-prototipo-north-face.jpeg" width="1477" height="1065" loading="lazy" alt="The North Face · On the Line"></a>
       </div>
     </section>
   </div>
