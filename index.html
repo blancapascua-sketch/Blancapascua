@@ -478,8 +478,7 @@ html[lang="en"] #visto-tony-soprano [lang="en"]{display:block}
 #visto-tony-soprano h3{margin:0 auto .42em;font:700 clamp(2.2rem,5vw,4.75rem)/1.08 var(--serif);letter-spacing:-.05em;text-wrap:balance}
 #visto-tony-soprano img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;margin:0}
 #visto-tony-soprano .ts-portada{width:min(100%,520px,53vh);margin:auto}
-#visto-tony-soprano .ts-firma{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap;font:700 .83rem/1.3 var(--mono);letter-spacing:.045em;border-bottom:1px solid currentColor;margin:1.4rem 0 1.6rem}
-#visto-tony-soprano .ts-firma a{display:flex;min-height:44px;align-items:center;font-weight:400;color:inherit;text-underline-offset:.18em}
+#visto-tony-soprano .ts-firma{padding-block:.65rem;font:700 .83rem/1.3 var(--mono);letter-spacing:.045em;border-bottom:1px solid currentColor;margin:1.4rem 0 1.6rem}
 #visto-tony-soprano p{margin:0}
 #visto-tony-soprano p+p{margin-top:.95em}
 #visto-tony-soprano .ts-lead{font:italic 700 clamp(1.8rem,4.4vw,3.8rem)/1.05 var(--serif);letter-spacing:-.045em;color:#b21c13}
@@ -502,19 +501,20 @@ html[lang="en"] #visto-tony-soprano [lang="en"]{display:block}
 #visto-tony-soprano .ts-fin{background:#fff;margin-top:1.8rem;padding:clamp(1rem,4vw,2.1rem) clamp(1rem,4vw,2.1rem) 0}
 #visto-tony-soprano .ts-familias{font-size:1.16em;line-height:1.34;border-bottom:1px solid currentColor;padding-bottom:1.1em;margin-bottom:1.1em}
 #visto-tony-soprano .ts-fin .ts-rojo{font-size:clamp(1.55rem,4vw,2.65rem);font-weight:bold;letter-spacing:-.035em;margin:0 0 .35em}
-#visto-tony-soprano .ts-cierre{display:grid;grid-template-columns:1.1fr 1fr;gap:4%;margin-top:1.3rem;align-items:end}
-#visto-tony-soprano .ts-cierre div{align-self:center;font-style:italic;line-height:1.3}
+#visto-tony-soprano .ts-cierre{display:grid;grid-template-columns:1.1fr 1fr;gap:4%;margin-top:1.3rem;align-items:start}
+#visto-tony-soprano .ts-cierre div{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;padding-top:max(0px,3.8% - .25em);font-style:italic;line-height:1.3}
+#visto-tony-soprano .ts-cierre p[lang]{margin-top:0}
 #visto-tony-soprano .ts-cierre .ts-rojo{margin-top:1.15em;line-height:1.04}
 @media(max-width:38rem){
  #visto-tony-soprano .ts-diario{grid-template-columns:1fr}
- #visto-tony-soprano .ts-cierre{grid-template-columns:1fr 1fr;align-items:end;gap:3%}
+ #visto-tony-soprano .ts-cierre{grid-template-columns:1fr 1fr;gap:3%}
  #visto-tony-soprano .ts-cierre div{font-size:.92em}
  #visto-tony-soprano .ts-cierre .ts-rojo{font-size:clamp(1.24rem,5.3vw,1.55rem);margin:.8em 0 .8em}
 }
 </style>
-<h3 id="ts-titulo">Visto: Tony Soprano</h3>
+<h3 id="ts-titulo">Visto Tony Soprano</h3>
 <img class="ts-portada" src="/ts-portada.webp" width="1201" height="1680" loading="lazy" decoding="async" alt="James Gandolfini. Tony Soprano.">
-<div class="ts-firma"><span>BLANCA PASCUA</span><a href="/Visto-Tony-Soprano.pdf?v=rochester" target="_blank" rel="noopener"><span lang="es">Abrir en PDF</span><span lang="en">PDF in Spanish</span></a></div>
+<div class="ts-firma"><span>BLANCA PASCUA</span></div>
 <p class="ts-lead">Woke Up This Morning,</p>
 <p class="ts-entrada" lang="es">de Alabama 3.</p><p class="ts-entrada" lang="en">by Alabama 3.</p>
 <p lang="es">La banda sonora de la mafia italoamericana de Nueva Jersey empieza en Brixton, al sur de Londres. De allí salió esa mezcla de blues, country, góspel y <i>acid house</i> que abre <i>Los Soprano</i>.</p>
@@ -837,7 +837,7 @@ html[lang="en"] #visto-tony-soprano [lang="en"]{display:block}
   'use strict';
   const seccion = document.getElementById('some-notes');
   if (!seccion || document.documentElement.classList.contains('probador-en-dominio')) return;
-  const nombres = {'untypical-girls':'Untypical Girls','visto-led-zeppelin':'Visto Led Zeppelin','this-is-fugazi':'This is Fugazi','identidad-intrinseca':'Rick Rubin','jamel-shabazz':'Jamel Shabazz','no-wave':'No Wave','visto-tony-soprano':'Visto: Tony Soprano'};
+  const nombres = {'untypical-girls':'Untypical Girls','visto-led-zeppelin':'Visto Led Zeppelin','this-is-fugazi':'This is Fugazi','identidad-intrinseca':'Rick Rubin','jamel-shabazz':'Jamel Shabazz','no-wave':'No Wave','visto-tony-soprano':'Visto Tony Soprano'};
   const capitulos = [...seccion.querySelectorAll(':scope > article.nota')].map(articulo => {
     const titulo = articulo.querySelector('h3[id]');
     const id = articulo.id || titulo?.id;
@@ -949,7 +949,7 @@ html[lang="en"] #visto-tony-soprano [lang="en"]{display:block}
   if (!pista || !notas) return;
   const originales = [...pista.children];
   if (!originales.length) return;
-  const nombres = {'untypical-girls':'Untypical Girls','visto-led-zeppelin':'Visto Led Zeppelin','this-is-fugazi':'This is Fugazi','identidad-intrinseca':'Rick Rubin','jamel-shabazz':'Jamel Shabazz','no-wave':'No Wave','visto-tony-soprano':'Visto: Tony Soprano'};
+  const nombres = {'untypical-girls':'Untypical Girls','visto-led-zeppelin':'Visto Led Zeppelin','this-is-fugazi':'This is Fugazi','identidad-intrinseca':'Rick Rubin','jamel-shabazz':'Jamel Shabazz','no-wave':'No Wave','visto-tony-soprano':'Visto Tony Soprano'};
   const imagenesYaEnPortada = new Set([...pista.querySelectorAll('img[src]')].map(img => img.src));
   const temas = [...notas.querySelectorAll(':scope > article.nota')].map(nota => {
     const id = nota.id || nota.querySelector('h3[id]')?.id;
