@@ -111,6 +111,39 @@ html.probador-en-dominio,html.probador-en-dominio body{margin:0;overflow:hidden;
 .vm-prototipos img {display:block;width:100%;height:auto}
 @media(max-width:760px){.vm-prototipos {grid-template-columns:1fr;gap:1.75rem}}
 </style>
+
+<style id="nsa-estilo">
+#coolhunting{margin-block:clamp(2rem,6vw,5rem);padding:clamp(16px,2.4vw,36px);background:#fff;color:#0c0c0c;scroll-margin-top:12px;container-type:inline-size}
+#coolhunting a{color:inherit;text-decoration:none}
+#coolhunting .nsa-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;font:700 clamp(11px,1.52vw,22px)/1.15 Arial,Helvetica,sans-serif;letter-spacing:-.03em}
+#coolhunting .nsa-meta a{align-items:center;min-height:44px;display:inline-flex;font:400 clamp(11px,1.22vw,17px)/1.2 var(--mono,monospace);letter-spacing:-.04em}
+#coolhunting .nsa-meta a:hover{text-decoration:underline}
+#coolhunting h2{margin:.65% 0 2.45%;line-height:1;font-family:Arial,Helvetica,sans-serif}
+#coolhunting h2 svg{display:block;width:100%;height:auto;fill:currentColor}
+#coolhunting .nsa-row{display:grid;grid-template-columns:var(--left) var(--right);gap:3.2%;margin:0}
+#coolhunting .nsa-row+.nsa-row{margin-top:3.3%}
+#coolhunting .nsa-pair{display:grid;grid-template-columns:var(--archive) 1024fr;gap:3px;align-items:start;min-width:0}
+#coolhunting figure{margin:0;padding:0;min-width:0}
+#coolhunting .nsa-open{display:block;cursor:zoom-in}
+#coolhunting .nsa-open img{display:block;width:100%;height:auto}
+#coolhunting figcaption{font:700 clamp(10px,1.12vw,16px)/1.25 Arial,Helvetica,sans-serif;letter-spacing:.005em;padding-top:.7em}
+#coolhunting dialog{margin:auto;position:fixed;inset:0;height:100dvh;width:100vw;max-width:none;max-height:none;background:#fff;color:#111;padding:0;border:0}
+#coolhunting dialog img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-out}
+#coolhunting dialog button{position:absolute;top:10px;right:10px;background:#fff;border:0;padding:12px;font:14px var(--mono,monospace);min-height:44px}
+html:has(#coolhunting dialog[open]){overflow:hidden}
+html[lang="en"] #coolhunting [lang="es"],html:not([lang="en"]) #coolhunting [lang="en"]{display:none!important}
+#sumario .nsa-index{margin-inline-start:1.6em}
+@media(max-width:850px){
+ #coolhunting{padding:10px 12px 22px;margin-inline:calc(-1 * clamp(22px,5.5vw,82px))}
+ #coolhunting h2{margin:.5% 0 4%}
+ #coolhunting .nsa-row{grid-template-columns:minmax(0,1fr);gap:24px}
+ #coolhunting .nsa-row+.nsa-row{margin-top:24px}
+ #coolhunting figcaption{font-size:clamp(10px,2.9vw,15px)}
+ #coolhunting .nsa-meta{font-size:clamp(10px,3vw,16px)}
+ #coolhunting .nsa-meta a{font-size:clamp(10px,2.85vw,15px)}
+}
+@media(max-width:360px){#coolhunting .nsa-more{display:none}}
+</style>
 </head><body>
   <div id="sitio"><a class="salto" href="#contenido">Saltar al contenido</a>
 <div class="intro-revista" id="intro-revista" aria-hidden="true" hidden>
@@ -123,7 +156,7 @@ html.probador-en-dominio,html.probador-en-dominio body{margin:0;overflow:hidden;
   <button type="button" class="abrir-menu" aria-haspopup="dialog" aria-controls="menu-edicion" aria-expanded="false"><span aria-hidden="true"></span>Menú</button>
   <div class="firma-edicion">
     <a class="firma-logo" href="#portada"><img src="/visto-de-revista-wordmark.png" width="2172" height="724" alt="Visto de Revista"></a>
-    <span class="temas-edicion"><span><a href="#some-notes" class="tema-enlace">FANZINE</a><span aria-hidden="true"> · </span><a href="#moda" class="tema-enlace">MODA</a><span aria-hidden="true"> · </span><a href="#visto-metaverso" class="tema-enlace">METAVERSO</a></span><span class="separador-temas" aria-hidden="true"> · </span><span><a href="#upcycling" class="tema-enlace">UPCYCLING</a><span aria-hidden="true"> · </span>COOLHUNTING</span></span>
+    <span class="temas-edicion"><span><a href="#some-notes" class="tema-enlace">FANZINE</a><span aria-hidden="true"> · </span><a href="#moda" class="tema-enlace">MODA</a><span aria-hidden="true"> · </span><a href="#visto-metaverso" class="tema-enlace">METAVERSO</a></span><span class="separador-temas" aria-hidden="true"> · </span><span><a href="#upcycling" class="tema-enlace">UPCYCLING</a><span aria-hidden="true"> · </span><a href="#coolhunting" class="tema-enlace">COOLHUNTING</a></span></span>
   </div>
   <nav class="accesos-edicion" aria-label="Accesos rápidos"><a href="#sumario">Sumario</a></nav>
 </header>
@@ -140,7 +173,7 @@ html.probador-en-dominio,html.probador-en-dominio body{margin:0;overflow:hidden;
 <a href="#david-bowie">David Bowie and the Owl Eye · Pretty in Punk</a>
 <a href="#gianni-vibez">Gianni Vibez</a>
 <a href="#the-sartorialist">The Sartorialist</a></div>
-      <div><h3>La revista</h3><a href="#portada">Portada</a><a href="#some-notes" lang="en">Some notes</a><a href="#visto-metaverso">Visto Metaverso</a><a href="#manifiesto">Manifiesto</a><a href="#marcas">Colaboraciones con marcas</a><a href="#colabora">Equipo creativo</a><a href="#sobre-visto">Sobre Visto de Revista</a><a href="portfolio.html">Portfolio de Blanca Pascua</a><a href="#contacto">Contacto</a></div>
+      <div><h3>La revista</h3><a href="#portada">Portada</a><a href="#some-notes" lang="en">Some notes</a><a href="#coolhunting">Coolhunting · New Space Age</a><a href="#visto-metaverso">Visto Metaverso</a><a href="#manifiesto">Manifiesto</a><a href="#marcas">Colaboraciones con marcas</a><a href="#colabora">Equipo creativo</a><a href="#sobre-visto">Sobre Visto de Revista</a><a href="portfolio.html">Portfolio de Blanca Pascua</a><a href="#contacto">Contacto</a></div>
     </nav>
     <p class="firma-menu" lang="en">Visto de Revista · Independent Fashion &amp; Visual Culture Fanzine</p>
   </div>
@@ -249,6 +282,7 @@ html.probador-en-dominio,html.probador-en-dominio body{margin:0;overflow:hidden;
 <a class="ficha-visual" href="#gianni-vibez"><img class="foto-indice" src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/upcycling-10.webp" alt="" loading="lazy" decoding="async"><span class="nombre-ficha">Gianni Vibez</span></a>
 <a class="ficha-visual" href="#the-sartorialist"><img class="foto-indice" src="https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/archivo/sartorialist-02.webp" alt="" loading="lazy" decoding="async"><span class="nombre-ficha">The Sartorialist</span></a></nav>
       <a class="enlace-notas" href="#some-notes" lang="en">Some notes</a>
+      <a class="enlace-notas nsa-index" href="#coolhunting">Coolhunting · New Space Age</a>
     </section>
 <section id="desarrollo-de-identidad-visual" aria-labelledby="bp-titulo">
 <style>
@@ -274,6 +308,54 @@ html.probador-en-dominio,html.probador-en-dominio body{margin:0;overflow:hidden;
 <script>(()=>{const box=document.getElementById('desarrollo-de-identidad-visual'),d=box.querySelector('dialog');box.querySelectorAll('article button').forEach(b=>b.onclick=()=>{d.querySelector('img').src=b.firstChild.src;d.querySelector('img').alt=b.firstChild.alt;d.showModal()});d.onclick=()=>d.close()})()</script>
 </section>
     </div>
+
+    <section id="coolhunting" aria-labelledby="nsa-title">
+      <div class="nsa-meta">
+        <span>COOLHUNTING</span>
+        <span><span lang="es">TENDENCIAS 2027</span><span lang="en">2027 TRENDS</span></span>
+        <a lang="es" href="/New-Space-Age-2027.pdf" download><span class="nsa-more">Descargar&nbsp;</span>PDF ↓</a>
+        <a lang="en" href="/New-Space-Age-2027-EN.pdf" download><span class="nsa-more">Download&nbsp;</span>PDF ↓</a>
+      </div>
+      <h2 id="nsa-title"><span class="solo-lectores">New Space Age</span><svg aria-hidden="true" focusable="false" viewBox="0 0 1000 112"><text x="-9" y="103" font-weight="700" font-size="139" letter-spacing="-7" textLength="1015" lengthAdjust="spacingAndGlyphs">NEW SPACE AGE</text></svg></h2>
+      <div class="nsa-row" style="--left:2116fr;--right:1858fr">
+        <div class="nsa-pair" style="--archive:1092fr">
+          <figure><a class="nsa-open" href="/nsa-26-archivo.webp"><img width="1092" height="1536" src="/nsa-26-archivo.webp" loading="lazy" decoding="async" alt=""><span class="solo-lectores"><span lang="es">Visera amarilla y aros blancos</span><span lang="en">Yellow visor and white hoops</span></span></a><figcaption><span lang="es">ARCHIVO</span><span lang="en">ARCHIVE</span></figcaption></figure>
+          <figure><a class="nsa-open" href="/nsa-26.webp"><img width="1024" height="1536" src="/nsa-26.webp" loading="lazy" decoding="async" alt=""><span class="solo-lectores"><span lang="es">Sombrero amarillo y conjunto blanco</span><span lang="en">Yellow hat with a white ensemble</span></span></a><figcaption>COURRÈGES &nbsp;/&nbsp; LOOK 26</figcaption></figure>
+        </div>
+        <div class="nsa-pair" style="--archive:834fr">
+          <figure><a class="nsa-open" href="/nsa-07-archivo.webp"><img width="834" height="1536" src="/nsa-07-archivo.webp" loading="lazy" decoding="async" alt=""><span class="solo-lectores"><span lang="es">Peto rojo con cinturón blanco</span><span lang="en">Red pinafore with a white belt</span></span></a><figcaption><span lang="es">ARCHIVO</span><span lang="en">ARCHIVE</span></figcaption></figure>
+          <figure><a class="nsa-open" href="/nsa-07.webp"><img width="1024" height="1536" src="/nsa-07.webp" loading="lazy" decoding="async" alt=""><span class="solo-lectores"><span lang="es">Abrigo rojo con cinturón claro</span><span lang="en">Red coat with a light belt</span></span></a><figcaption>COURRÈGES &nbsp;/&nbsp; LOOK 07</figcaption></figure>
+        </div>
+      </div>
+      <div class="nsa-row" style="--left:2063fr;--right:2129fr">
+        <div class="nsa-pair" style="--archive:1039fr">
+          <figure><a class="nsa-open" href="/nsa-09-archivo.webp"><img width="1039" height="1536" src="/nsa-09-archivo.webp" loading="lazy" decoding="async" alt=""><span class="solo-lectores"><span lang="es">Abrigo cruzado y visera transparente</span><span lang="en">Double-breasted coat and clear visor</span></span></a><figcaption><span lang="es">ARCHIVO</span><span lang="en">ARCHIVE</span></figcaption></figure>
+          <figure><a class="nsa-open" href="/nsa-09.webp"><img width="1024" height="1536" src="/nsa-09.webp" loading="lazy" decoding="async" alt=""><span class="solo-lectores"><span lang="es">Abrigo azul y sombrero de ala baja</span><span lang="en">Blue coat and low-brimmed hat</span></span></a><figcaption>COURRÈGES &nbsp;/&nbsp; LOOK 09</figcaption></figure>
+        </div>
+        <div class="nsa-pair" style="--archive:1105fr">
+          <figure><a class="nsa-open" href="/nsa-35-archivo.webp"><img width="1105" height="1536" src="/nsa-35-archivo.webp" loading="lazy" decoding="async" alt=""><span class="solo-lectores"><span lang="es">Minivestido rosa de línea A</span><span lang="en">Pink A-line minidress</span></span></a><figcaption><span lang="es">ARCHIVO</span><span lang="en">ARCHIVE</span></figcaption></figure>
+          <figure><a class="nsa-open" href="/nsa-35.webp"><img width="1024" height="1536" src="/nsa-35.webp" loading="lazy" decoding="async" alt=""><span class="solo-lectores"><span lang="es">Minivestido amarillo y botas blancas</span><span lang="en">Yellow minidress and white boots</span></span></a><figcaption>COURRÈGES &nbsp;/&nbsp; LOOK 35</figcaption></figure>
+        </div>
+      </div>
+
+      <dialog aria-label="New Space Age"><img alt=""><form method="dialog"><button type="submit">Cerrar</button></form></dialog>
+      <script>
+      (() => {
+        const area = document.getElementById('coolhunting');
+        const modal = area.querySelector('dialog'), image = modal.querySelector('img');
+        area.addEventListener('click', e => {
+          const link = e.target.closest('.nsa-open');
+          if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !modal.showModal) return;
+          e.preventDefault();
+          image.alt = link.querySelector('[lang="'+document.documentElement.lang+'"]').textContent;
+          image.src = link.href;
+          modal.showModal();
+        });
+        image.addEventListener('click', () => modal.close());
+        modal.addEventListener('close', () => image.removeAttribute('src'));
+      })();
+      </script>
+    </section>
     <section class="manifesto" id="manifiesto" aria-labelledby="manifiesto-titulo">
       <div class="manifesto-inner" id="la-revista"><div><p class="section-kicker">Manifiesto editorial</p><h2 id="manifiesto-titulo">No esperamos a que nos den un espacio. Creamos el nuestro.</h2></div><div class="manifesto-copy"><p>Visto de Revista cruza moda, fotografía, música, arte y contracultura. Busca historias en las prendas, en los materiales y en las referencias que permanecen. Cada estilismo parte de una identidad; cada detalle construye una imagen con carácter y referencia a sus propios códigos.</p>
 <p>Cada idea convoca a profesionales y talentos que reconocen su lenguaje. El equipo aporta su oficio y su mirada; creamos editoriales independientes y las publicamos bajo una dirección artística común.</p>
