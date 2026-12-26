@@ -629,7 +629,7 @@ html[lang="en"] #visto-tony-soprano [lang="en"]{display:block}
   #some-notes #suicidal-tendencies header {text-align:center;margin-bottom:2rem}
 }
 @media print{#some-notes #suicidal-tendencies{padding:0}#some-notes #suicidal-tendencies figure,#some-notes #suicidal-tendencies h2{break-inside:avoid}#some-notes #suicidal-tendencies h2{break-after:avoid}#some-notes #suicidal-tendencies p{font-size:12pt}#some-notes #suicidal-tendencies .wide{max-width:68%}}</style>
-<header><h3 id="suicidal-titulo"><span>All I Wanted was a Pepsi.</span><small>Zboys,skate,trash y sub tendencies.</small></h3><div class="lead">HABLAMOS DE SUICIDAL.</div></header>
+<header><h3 id="suicidal-titulo"><span>All i wanted was a Pepsi.</span><small>Zboys,skate,trash y sub tendencies.</small></h3><div class="lead">HABLAMOS DE SUICIDAL.</div></header>
 <p>Para entender el universo de Suicidal Tendencies considero imprescindible retroceder una década y situarnos en Dogtown, entre Venice y Santa Mónica, en la costa californiana de los años 70.</p>
 <p>En 1975, un grupo de adolescentes procedentes de la escena local del surf irrumpía en los campeonatos de skate de Del Mar con una manera de patinar que cambiaría la historia de esta disciplina.</p>
 <p>Jay Adams, Tony Alva, Stacy Peralta, Peggy Oki y Jim «Red Dog» Muir, entre otros, formaban parte del Zephyr Competition Team, popularmente conocidos como los Z-Boys.</p>
@@ -958,7 +958,7 @@ html[lang="en"] #visto-tony-soprano [lang="en"]{display:block}
   'use strict';
   const seccion = document.getElementById('some-notes');
   if (!seccion || document.documentElement.classList.contains('probador-en-dominio')) return;
-  const nombres = {'untypical-girls':'Untypical Girls','visto-led-zeppelin':'Visto Led Zeppelin','this-is-fugazi':'This is Fugazi','identidad-intrinseca':'Rick Rubin','jamel-shabazz':'Jamel Shabazz','no-wave':'No Wave','visto-tony-soprano':'Visto Tony Soprano','suicidal-tendencies':'All I Wanted was a Pepsi.'};
+  const nombres = {'untypical-girls':'Untypical Girls','visto-led-zeppelin':'Visto Led Zeppelin','this-is-fugazi':'This is Fugazi','identidad-intrinseca':'Rick Rubin','jamel-shabazz':'Jamel Shabazz','no-wave':'No Wave','visto-tony-soprano':'Visto Tony Soprano','suicidal-tendencies':'All i wanted was a Pepsi.'};
   const capitulos = [...seccion.querySelectorAll(':scope > article.nota')].map(articulo => {
     const titulo = articulo.querySelector('h3[id]');
     const id = articulo.id || titulo?.id;
@@ -1070,7 +1070,7 @@ html[lang="en"] #visto-tony-soprano [lang="en"]{display:block}
   if (!pista || !notas) return;
   const originales = [...pista.children];
   if (!originales.length) return;
-  const nombres = {'untypical-girls':'Untypical Girls','visto-led-zeppelin':'Visto Led Zeppelin','this-is-fugazi':'This is Fugazi','identidad-intrinseca':'Rick Rubin','jamel-shabazz':'Jamel Shabazz','no-wave':'No Wave','visto-tony-soprano':'Visto Tony Soprano','suicidal-tendencies':'All I Wanted was a Pepsi.'};
+  const nombres = {'untypical-girls':'Untypical Girls','visto-led-zeppelin':'Visto Led Zeppelin','this-is-fugazi':'This is Fugazi','identidad-intrinseca':'Rick Rubin','jamel-shabazz':'Jamel Shabazz','no-wave':'No Wave','visto-tony-soprano':'Visto Tony Soprano','suicidal-tendencies':'All i wanted was a Pepsi.'};
   const imagenesYaEnPortada = new Set([...pista.querySelectorAll('img[src]')].map(img => img.src));
   const temas = [...notas.querySelectorAll(':scope > article.nota')].map(nota => {
     const id = nota.id || nota.querySelector('h3[id]')?.id;
