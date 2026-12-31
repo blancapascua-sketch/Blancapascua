@@ -1,0 +1,11 @@
+.vm-feature{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0, 1.15fr);align-items:center;margin:clamp(1.25rem,3vw,3rem) 0;color:#f6f3eb;background:#121111;font-family:"Courier New",monospace;isolation:isolate;}
+.vm-feature-copy{padding:clamp(1.25rem,5vw,4.5rem);min-width:0}
+.vm-feature .vm-kicker{font-size:.875rem;letter-spacing:.073em;margin:0 0 1.6rem;color:#d9d4c9}
+.vm-feature #vm-pretty{margin:0 0 1rem;font:700 clamp(2.2rem,4.6vw,4.75rem)/.98 "Courier New",monospace;letter-spacing:-.07em;color:#fff}
+.vm-feature p{color:#f6f3eb;font:400 1rem/1.5 "Courier New",monospace;margin:0 0 1.65rem;max-width:33ch}
+.vm-feature .vm-play{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:.65rem 1rem;background:#f6f3eb;color:#121111;text-decoration:none;font:700 .95rem/1.3 "Courier New",monospace;border:1px solid #f6f3eb;}
+.vm-feature .vm-play:hover{background:#121111;color:#fff}
+.vm-feature .vm-play:focus-visible{outline:2px solid #f6f3eb;outline-offset:4px}
+.vm-feature p.vm-note{font-size:.875rem;color:#d9d4c9;margin:.8rem 0 0}
+.vm-feature .vm-film{display:block;width:100%;height:auto;max-height:76svh;aspect-ratio:720/750;background:#121111;object-fit:contain}
+@media(max-width:680px){.vm-feature{grid-template-columns:1fr}.vm-feature .vm-film{max-height:60svh;grid-row:1}.vm-feature-copy{padding:1.45rem 1.25rem 1.75rem}.vm-feature .vm-kicker{margin-bottom:.8rem}}

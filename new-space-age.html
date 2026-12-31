@@ -20,7 +20,7 @@ html:has(#coolhunting dialog[open]){overflow:hidden}
 html[lang="en"] #coolhunting [lang="es"],html:not([lang="en"]) #coolhunting [lang="en"]{display:none!important}
 #sumario .nsa-index{margin-inline-start:1.6em}
 @media(max-width:850px){
- #coolhunting{padding:10px 12px 22px;margin-inline:calc(-1 * clamp(22px,5.5vw,82px))}
+ #coolhunting{padding:10px 12px 22px;margin:0}
  #coolhunting h2{margin:.5% 0 4%}
  #coolhunting .nsa-row{grid-template-columns:minmax(0,1fr);gap:24px}
  #coolhunting .nsa-row+.nsa-row{margin-top:24px}
@@ -29,7 +29,19 @@ html[lang="en"] #coolhunting [lang="es"],html:not([lang="en"]) #coolhunting [lan
  #coolhunting .nsa-meta a{font-size:clamp(10px,2.85vw,15px)}
 }
 @media(max-width:360px){#coolhunting .nsa-more{display:none}}
-</style><script>document.documentElement.lang=new URLSearchParams(location.search).get('lang')==='en'?'en':'es';</script></head><body><header><a href="/#coolhunting">VISTO DE REVISTA · COOLHUNTING</a><div><a href="?lang=es">ES</a> · <a href="?lang=en">EN</a></div></header><main><section id="coolhunting" aria-labelledby="nsa-title">
+header div{white-space:nowrap}
+header div a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:30px}
+html[lang="es"] a[href="?lang=es"],html[lang="en"] a[href="?lang=en"]{text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:850px){main{padding:0} header{padding:8px 12px}}
+</style><script>
+  const elegido = new URLSearchParams(location.search).get('lang');
+  let idioma = elegido;
+  try {
+    if (elegido === 'es' || elegido === 'en') localStorage.setItem('visto-de-revista-idioma',elegido);
+    else idioma = localStorage.getItem('visto-de-revista-idioma');
+  } catch (_) {}
+  document.documentElement.lang = idioma === 'en' ? 'en' : 'es';
+</script></head><body><header><a href="/#coolhunting">VISTO DE REVISTA · COOLHUNTING</a><div><a href="?lang=es">ES</a> · <a href="?lang=en">EN</a></div></header><main><section id="coolhunting" aria-labelledby="nsa-title">
       <div class="nsa-meta">
         <span>COOLHUNTING</span>
         <span><span lang="es">TENDENCIAS 2027</span><span lang="en">2027 TRENDS</span></span>
@@ -58,7 +70,7 @@ html[lang="en"] #coolhunting [lang="es"],html:not([lang="en"]) #coolhunting [lan
         </div>
       </div>
 
-      <dialog aria-label="New Space Age"><img alt=""><form method="dialog"><button type="submit">Cerrar</button></form></dialog>
+      <dialog aria-label="New Space Age"><img alt=""><form method="dialog"><button type="submit"><span lang="es">Cerrar</span><span lang="en">Close</span></button></form></dialog>
       <script>
       (() => {
         const area = document.getElementById('coolhunting');

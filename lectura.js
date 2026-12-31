@@ -1,3 +1,36 @@
+/* Cada lámina tiene una copia local. Si falla, recuperar solo esa misma imagen. */
+(() => {
+  const portada = document.getElementById('fotos-portada');
+  const origen = 'https://blanca-pascua-portfolio.blancapascua.chatgpt.site/';
+  const intentos = new WeakMap();
+  function recuperar(foto) {
+    if (!(foto instanceof HTMLImageElement) || !foto.hasAttribute('src') ||
+        !foto.complete || foto.naturalWidth || foto.closest('dialog')) return;
+    if (intentos.get(foto) !== foto.src) {
+      const enlace = new URL(foto.src);
+      if (foto.dataset.respaldo) foto.src = origen + foto.dataset.respaldo;
+      else {
+        enlace.searchParams.set('reintento','1');
+        foto.src = enlace.href;
+      }
+      intentos.set(foto, foto.src);
+      return;
+    }
+    if (!portada || !portada.contains(foto)) return;
+    const lamina = foto.closest('.pagina');
+    lamina.dataset.fallo = 'true';
+    lamina.dispatchEvent(new Event('foto-no-disponible', {bubbles:true}));
+  }
+  document.addEventListener('error', e => recuperar(e.target), true);
+  document.querySelectorAll('img[src]').forEach(recuperar);
+  const cabecera = document.querySelector('.cabecera-edicion');
+  if (cabecera && window.ResizeObserver) {
+    const medir = () => document.documentElement.style.setProperty('--alto-real', cabecera.offsetHeight + 'px');
+    medir();
+    new ResizeObserver(medir).observe(cabecera);
+  }
+})();
+
 (() => {
   'use strict';
   if (!document.documentElement.classList.contains('lectura')) return;
@@ -116,7 +149,9 @@
     const rotacion = lector.querySelector('[data-rotacion]');
     const titulo = lector.querySelector('[data-titulo-actual]');
     const texto = lector.querySelector('[data-texto-actual]');
-    const ultimo = paginas.length - 1;
+    let ultimo = paginas.length - 1;
+    const portada = pista.id === 'fotos-portada';
+    const interactivo = portada ? 'a' : '.ampliar';
     let actual = -1;
     let fotograma = 0;
 
@@ -127,10 +162,14 @@
     function mostrar(indice) {
       if (indice === actual) return;
       const foco = document.activeElement;
-      if (actual >= 0) paginas[actual].querySelector('.ampliar')?.setAttribute('tabindex', '-1');
+      if (actual >= 0) paginas[actual]?.querySelector(interactivo)?.setAttribute('tabindex', '-1');
       actual = indice;
       const pagina = paginas[actual];
-      pagina.querySelector('.ampliar')?.setAttribute('tabindex', '0');
+      pagina.querySelector(interactivo)?.setAttribute('tabindex', '0');
+      if (portada && !document.documentElement.classList.contains('probador-en-dominio')) {
+        const proxima = paginas[(actual + 1) % paginas.length].querySelector('img');
+        if (proxima) proxima.loading = 'eager';
+      }
       if (titulo) {
         titulo.textContent = pagina.dataset.titulo;
         if (pagina.dataset.destino) titulo.setAttribute('href', pagina.dataset.destino);
@@ -158,9 +197,25 @@
       if (anchoPagina) mostrar(limitar(Math.round(pista.scrollLeft / anchoPagina)));
     }
 
-    const portada = pista.id === 'fotos-portada';
-    const movimientoReducido = portada && window.matchMedia('(prefers-reduced-motion: reduce)');
-    const moverConControl = delta => ir(actual + delta, portada && !movimientoReducido.matches);
+    if (pista.classList.contains('pista-capitulo')) {
+      const seccion = pista.closest('.editorials');
+      const controles = lector.querySelector('.magazine-controls');
+      const medir = () => {
+        if (!pista.offsetWidth) return;
+        const cabecera = pista.getBoundingClientRect().top - seccion.getBoundingClientRect().top;
+        const resto = Math.ceil(cabecera + controles.offsetHeight + 10);
+        pista.style.setProperty('--resto-lector', resto + 'px');
+      };
+      medir();
+      const observador = new ResizeObserver(medir);
+      observador.observe(seccion.querySelector('.section-head'));
+      observador.observe(controles);
+      const apartados = seccion.querySelector('.apartados');
+      if (apartados) observador.observe(apartados);
+    }
+    // Las pulsaciones cambian a la vez la foto, el título y el enlace.
+    // El desplazamiento táctil y la rotación automática conservan su movimiento.
+    const moverConControl = delta => ir(actual + delta);
     anterior?.addEventListener('click', () => moverConControl(-1));
     siguiente?.addEventListener('click', () => moverConControl(1));
     lector.addEventListener('keydown', evento => {
@@ -177,10 +232,31 @@
       });
     }, { passive: true });
 
-    pista.querySelectorAll('.ampliar').forEach(boton => { boton.tabIndex = -1; });
+    pista.querySelectorAll(interactivo).forEach(boton => { boton.tabIndex = -1; });
+    if (portada) {
+      // Una foto no disponible no debe dejar una página vacía en la rotación.
+      function apartar(lamina) {
+        const posicion = paginas.indexOf(lamina);
+        if (posicion < 0 || paginas.length === 1) return;
+        const destino = actual > posicion ? actual - 1 : Math.max(0, actual);
+        paginas.splice(posicion, 1);
+        ultimo = paginas.length - 1;
+        lamina.hidden = true;
+        actual = -1;
+        ir(destino % paginas.length);
+      }
+      pista.addEventListener('foto-no-disponible', evento => apartar(evento.target));
+      pista.querySelectorAll('[data-fallo]').forEach(apartar);
+    }
     mostrar(0);
     leerPosicion();
-    if (rotacion) prepararRotacion(pista, rotacion, folio, animar => ir(actual + 1, animar));
+    if (rotacion) prepararRotacion(pista, rotacion, folio, animar => {
+      if (portada) {
+        const foto = paginas[(actual + 1) % paginas.length].querySelector('img');
+        if (foto && (!foto.complete || !foto.naturalWidth)) return;
+      }
+      ir(actual + 1, animar);
+    });
     let ancho = pista.clientWidth;
     new ResizeObserver(() => {
       if (ancho !== pista.clientWidth) {
@@ -225,7 +301,7 @@
       } else if (destino.matches('.apertura .pagina, [data-looks] .pagina')) {
         const lector = destino.closest('[data-lector]');
         const control = lectores.get(lector);
-        control.ir(control.paginas.indexOf(destino));
+        control.ir(Math.max(0, control.paginas.indexOf(destino)));
         lector.scrollIntoView({ block: 'start', behavior: 'instant' });
       } else if (destino.matches('[data-edicion]')) {
         lectores.get(destino).ir(0);
@@ -243,6 +319,21 @@
         seguirEnlaceEditorial();
       }
     });
+  }
+
+  // Los enlaces de Some Snaps pueden abrir una fotografía concreta del portfolio.
+  const obra = document.querySelector('.lector-obra[data-lector]');
+  if (obra && lectores.has(obra)) {
+    const enfocar = () => {
+      const foto = document.getElementById(location.hash.slice(1));
+      const control = lectores.get(obra);
+      const indice = control.paginas.indexOf(foto);
+      if (indice < 0) return;
+      control.ir(indice);
+      control.paginas[indice].scrollIntoView({block:'nearest',behavior:'instant'});
+    };
+    enfocar();
+    window.addEventListener('hashchange', enfocar);
   }
 
   const area = new URLSearchParams(location.search).get('area');
@@ -280,6 +371,11 @@
 (() => {
   'use strict';
   const dictionario = {
+  "Visto de Revista · Fanzine independiente de moda y cultura visual": "Visto de Revista · Independent Fashion & Visual Culture Fanzine",
+  "Portada de AGENDA 20/30 · Blanca Pascua": "Cover of AGENDA 20/30 · Blanca Pascua",
+  "¿Hablamos?": "Let’s talk",
+  "Cerrar la aparición": "Close",
+  "Volver a la revista": "Back to the magazine",
   "Saltar al contenido": "Skip to content",
   "Menú": "Menu",
   "MODA": "FASHION",
@@ -436,8 +532,8 @@
   "Beastie Boys y Rick Rubin.": "Beastie Boys and Rick Rubin.",
   "Con Johnny Cash hizo algo muy distinto. En el primer": "He did something very different with Johnny Cash. On the first",
   "(1994), bastaron la voz y la guitarra acústica. Nos interesa ese contraste: reducir no significa bajar el volumen ni vestir siempre de negro. Significa saber qué dejar en primer plano. Con los Beastie Boys, un riff. Con Cash, la voz. En Rubin, un perfil que se reconoce sin mirar la etiqueta.": "(1994), vocals and acoustic guitar were enough. It’s that contrast that interests us: stripping back doesn’t mean turning down the volume or always wearing black. It means knowing what to bring to the foreground. With the Beastie Boys, a riff. With Cash, the voice. With Rubin, a profile you recognise without looking at the label.",
-  // Some notes · All i wanted was a Pepsi.
-  "Zboys,skate,trash y sub tendencies.": "Zboys, skate, trash and sub tendencies.",
+  // Some notes · All I Wanted was a Pepsi.
+  "Zboys, skate, trash y sub tendencies.": "Zboys, skate, trash and sub tendencies.",
   "HABLAMOS DE SUICIDAL.": "LET’S TALK ABOUT SUICIDAL.",
   "Para entender el universo de Suicidal Tendencies considero imprescindible retroceder una década y situarnos en Dogtown, entre Venice y Santa Mónica, en la costa californiana de los años 70.": "To understand the world of Suicidal Tendencies, I think we have to go back a decade to Dogtown, between Venice and Santa Monica, on the California coast in the 1970s.",
   "En 1975, un grupo de adolescentes procedentes de la escena local del surf irrumpía en los campeonatos de skate de Del Mar con una manera de patinar que cambiaría la historia de esta disciplina.": "In 1975, a group of teenagers from the local surf scene turned up at the Del Mar skateboarding championships with a way of skating that would change the history of the sport.",

@@ -1,0 +1,78 @@
+.enlace-notas {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 1.5rem;
+  font: 400 1rem/1.35 var(--mono);
+}
+.some-notes > h2 {
+  padding-bottom: .65rem;
+  border-bottom: 1px solid var(--ink);
+  font: 400 1.125rem/1.4 var(--mono);
+}
+.nota {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  column-gap: clamp(1.75rem, 4vw, 4rem);
+  row-gap: clamp(1.25rem, 2.8vw, 2.75rem);
+  align-items: start;
+  padding-top: clamp(1.25rem, 2vw, 2rem);
+}
+.nota h3 {
+  grid-column: 1 / -1;
+  font: 700 clamp(2.4rem, 5vw, 4.75rem)/1.04 var(--serif);
+  letter-spacing: -.05em;
+}
+.nota img { display: block; width: 100%; height: auto; }
+.nota-texto {
+  max-width: 62ch;
+  font: 400 clamp(1.125rem, 1.45vw, 1.35rem)/1.55 var(--serif);
+}
+.nota-texto p + p { margin-top: 1em; }
+.nota-imagenes {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  width: min(100%, 64rem);
+  margin-inline: auto;
+}
+@media (max-width: 54rem) {
+  .nota { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 35rem) {
+  .nota-imagenes { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Créditos del look en la edición de portada con el catálogo anterior. */
+.virtual-store[data-look="5"]:has(#metaverse-look-05[data-texto="Camiseta de Visto de Revista. Estilismo de Blanca Pascua."]) [data-texto-actual] {
+  display: none;
+}
+.virtual-store[data-look="5"]:has(#metaverse-look-05[data-texto="Camiseta de Visto de Revista. Estilismo de Blanca Pascua."]) [data-titulo-actual]::after {
+  content: "Camiseta de Visto de Revista. Pantalón y zapas de la estilista.";
+  display: block;
+  margin-top: 18px;
+  font: 400 1rem/1.6 var(--mono);
+  letter-spacing: normal;
+}
+
+/* Texto del cuarto look en la portada que sirve el catálogo anterior. */
+.virtual-store[data-look="4"]:has(#metaverse-look-04[data-titulo="Abrigo negro y bufanda"]) :is([data-titulo-actual], [data-texto-actual]) {
+  visibility: hidden;
+  font-size: 0;
+  letter-spacing: 0;
+}
+.virtual-store[data-look="4"]:has(#metaverse-look-04[data-titulo="Abrigo negro y bufanda"]) [data-titulo-actual]::before {
+  content: "Capas y acento gráfico";
+  visibility: visible;
+  font-size: clamp(32px, 4vw, 52px);
+  letter-spacing: -.045em;
+}
+.virtual-store[data-look="4"]:has(#metaverse-look-04[data-titulo="Abrigo negro y bufanda"]) [data-texto-actual]::before {
+  content: "relaxed fit";
+  visibility: visible;
+  font: 400 1rem/1.6 var(--mono);
+}
+@media (max-width: 560px) {
+  .virtual-store[data-look="4"]:has(#metaverse-look-04[data-titulo="Abrigo negro y bufanda"]) [data-titulo-actual]::before { font-size: 34px; }
+}

@@ -416,7 +416,7 @@ html:has(#menu-edicion[open]) { overflow: hidden; }
   margin-left: calc(50% - 50vw);
   min-height: clamp(700px,88svh,980px);
   overflow: hidden;
-  background: #101217 url("https://blanca-pascua-portfolio.blancapascua.chatgpt.site/assets/metaverse-showroom.png") center/cover no-repeat;
+  background: #101217 url("/vdr-metaverse-showroom.png") center/cover no-repeat;
   color: #f5f3f5;
   padding: clamp(100px,12vw,150px) clamp(22px,6vw,92px) 48px;
   isolation: isolate;
@@ -720,4 +720,71 @@ html:has(#menu-edicion[open]) { overflow: hidden; }
   .apertura .controles output { min-width: 0; letter-spacing: .025em; }
   .pie-revista .contacto-pie { align-items: flex-start; }
   .look-panel .controles { display: flex; }
+}
+
+/* El alto disponible lo determina el teléfono, incluso con las barras del navegador. */
+.apertura { height: calc(100dvh - var(--alto-real, var(--alto-cabecera))); }
+:root { scroll-padding-top: var(--alto-real, var(--alto-cabecera)); }
+#inicio, #inicio .magazine-controls { grid-template-columns: minmax(0, 1fr); }
+#inicio .cover > .pagina > a {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+}
+#inicio .cover > .pagina > a:focus-visible {outline:2px solid currentColor;outline-offset:-3px}
+#inicio .cover img {width:100%;height:100%;object-fit:contain}
+#inicio .controles {max-width:100%}
+#inicio .controles output {white-space:nowrap; min-width:max-content}
+#inicio .controles button {white-space:nowrap}
+#menu-edicion .grupos-menu a {overflow-wrap:anywhere; hyphens:auto}
+#sumario .nsa-index {white-space:nowrap}
+@media (max-width: 34rem) {
+  :root { --alto-cabecera:5.75rem }
+  .temas-edicion > span {display:block}
+  .temas-edicion .separador-temas {display:none}
+}
+@media (max-width: 22.5rem) {
+  #inicio .magazine-controls {padding-inline:.4rem}
+  #inicio .controles button {font-size:clamp(.75rem,3.8vw,.86rem);padding-inline:.04rem}
+  #inicio .controles output {letter-spacing:0}
+  .magazine-controls .controles button {padding-inline:.45rem}
+  .magazine-controls .controles {gap:.4rem}
+}
+@media (max-width: 19.5rem) {
+  #inicio .controles {display:flex;flex-wrap:wrap;justify-content:space-around;gap:0 .4rem}
+  .temas-edicion {font-size:.77rem}
+}
+@media (max-width: 38rem) {
+  .look-panel .controles {display:grid;grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr);gap:.5rem}
+  .look-panel .controles button {white-space:normal;justify-content:center;padding:.5rem .3rem}
+  .look-panel .controles output {font-size:.78rem}
+}
+@media (max-height: 28rem) and (orientation:landscape) {
+  #inicio .magazine-controls {display:flex;align-items:center;justify-content:space-evenly;padding:0 .35rem;flex-wrap:nowrap}
+  #inicio .controles {width:auto;flex-shrink:0}
+  #inicio .controles button {font-size:.8rem;padding-inline:.35rem}
+  #inicio .enlace-apartado-portada {font-size:.8rem}
+}
+#some-notes .notas-indice a {overflow-wrap:anywhere}
+#some-notes :is(.nota-texto,p,figcaption) {overflow-wrap:break-word}
+#some-notes > .nota :is(h3, h4) {text-wrap:balance;overflow-wrap:break-word}
+/* Numeración inseparable y líneas de índice alineadas. */
+#some-notes .notas-indice .notas-numero {flex:none;white-space:nowrap;overflow-wrap:normal}
+#some-notes .notas-indice li > a {height:100%}
+#some-notes .notas-indice li {min-width:0}
+#some-notes .nota {min-width:0}
+#some-notes > .nota, #some-notes > .nota > h3 {scroll-margin-top:1rem}
+.editorials .pista-capitulo {
+  height:min(78svh,900px,calc(100svh - var(--alto-real,var(--alto-cabecera)) - var(--resto-lector, 12rem)));
+  min-height:min(230px,48svh);
+}
+@media (max-width:48rem) {
+  .editorials {padding-block:clamp(1.45rem,4svh,2.4rem)}
+  .editorials > .section-head {margin-bottom:1.1rem}
+  .editorials[data-apartados] > .section-head {margin-bottom:.4rem}
+  .editorials .magazine-controls {padding-top:.42rem}
 }
