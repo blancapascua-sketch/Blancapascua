@@ -364,7 +364,7 @@ html[lang="en"] #coolhunting [lang="es"],html:not([lang="en"]) #coolhunting [lan
         <style>#coolhunting .agenda-layout{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(20px,5vw,72px)}#coolhunting .agenda-cover{display:block;width:100%;height:auto}#coolhunting #agenda-title{font:700 clamp(38px,6vw,92px)/.95 Georgia,serif;letter-spacing:-.055em;margin:0 0 16px}#coolhunting .agenda-subtitle{font:400 clamp(18px,2.4vw,33px)/1.2 Georgia,serif;margin:0 0 20px}#coolhunting .agenda-cta{display:inline-block;border:1px solid currentColor;padding:12px 18px;font:700 14px/1.2 Arial,sans-serif;margin:12px 8px 0 0}#coolhunting .agenda-cta:hover{background:#111;color:white}@media(max-width:640px){#coolhunting .agenda-layout{grid-template-columns:1fr}#coolhunting .agenda-cover{max-width:440px;margin:auto}}</style>
         <div class="agenda-layout">
           <a href="/agenda-20-30.html"><img class="agenda-cover" src="/agenda-20-30-portada.png" width="1061" height="1500" loading="lazy" alt="Portada de AGENDA 20/30 · Blanca Pascua"></a>
-          <div><h3 id="agenda-title">AGENDA 20/30</h3><p class="agenda-subtitle">La década entre prêt-à-porter, antígenos y otras cápsulas</p><p style="font:700 13px/1.4 Arial,sans-serif;letter-spacing:.08em">BLANCA PASCUA</p><a class="agenda-cta" href="/agenda-20-30.html"><span lang="es">Leer artículo</span><span lang="en">Read article (ES)</span></a><a class="agenda-cta" href="/AGENDA_20_30_Visto_de_Revista.pdf" download><span lang="es">Descargar PDF</span><span lang="en">Download PDF (ES)</span></a></div>
+          <div><h3 id="agenda-title">AGENDA 20/30</h3><p class="agenda-subtitle"><span lang="es">La década entre prêt-à-porter, antígenos y otras cápsulas</span><span lang="en">The decade between prêt-à-porter, antigens and other capsules</span></p><p style="font:700 13px/1.4 Arial,sans-serif;letter-spacing:.08em">BLANCA PASCUA</p><a class="agenda-cta" href="/agenda-20-30.html"><span lang="es">Leer artículo</span><span lang="en">Read article</span></a><a class="agenda-cta" href="/AGENDA_20_30_Visto_de_Revista.pdf" download><span lang="es">Descargar PDF</span><span lang="en">Download PDF</span></a></div>
         </div>
       </article>
     </section>
@@ -1225,4 +1225,27 @@ html[lang="en"] #visto-tony-soprano [lang="en"]{display:block}
   });
 })();
 </script>
-</body></html>
+<script id="agenda-language-sync">
+(function(){
+ const root=document.documentElement;
+ const article=document.getElementById('agenda-20-30');
+ const slide=document.getElementById('portada-agenda-20-30');
+ if(!article||!slide)return;
+ function sync(){
+  const en=root.lang==='en';
+  const page=en?'/agenda-20-30-en.html':'/agenda-20-30.html?lang=es';
+  const pdf=en?'/AGENDA_20_30_Visto_de_Revista_EN.pdf':'/AGENDA_20_30_Visto_de_Revista.pdf';
+  const cover=en?'/agenda-20-30-en-p01.webp':'/agenda-20-30-portada.png';
+  for(const a of document.querySelectorAll('a[href^="/agenda-20-30"],a[href^="/AGENDA_20_30_Visto_de_Revista"]')){
+   const old=a.getAttribute('href');
+   if(old.startsWith('/agenda-20-30')&&old.endsWith('.html')||old.startsWith('/agenda-20-30.html?'))a.href=page;
+   if(old.startsWith('/AGENDA_20_30_Visto_de_Revista')&&old.endsWith('.pdf'))a.href=pdf;
+  }
+  slide.setAttribute('data-destino',page);
+  for(const img of [slide.querySelector('img'),article.querySelector('.agenda-cover')]){
+   if(img&&img.getAttribute('src')!==cover){img.src=cover;img.width=en?1273:1061;img.height=en?1800:1500;}
+  }
+ }
+ sync();new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['lang']});
+})();
+</script></body></html>
